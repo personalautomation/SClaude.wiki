@@ -1,0 +1,67 @@
+`/sdemo [feature] [what to show]` shows you a feature working. Claude reads
+what the feature changed, picks a few scenarios — each seen as the user it
+should be seen as, from the feature's own database — and writes them as a
+Playwright script; the player signs in as each user (see *Signed in without a
+password* under [bin/sclaude-proxy](Tool-bin-sclaude-proxy)), clicks and types
+through the steps, and puts captions on the page as it goes: what each step
+does, where to look, why it matters. You get one link to a page — run by
+sclaude's steps, also sent with the videos to the feature's Telegram topic, as
+📱 for the phone (the tailnet's address) and 💻 for the laptop, and kept with
+the videos in a demo comment on the feature's issue; run by hand, given in the
+terminal only — with:
+
+- a video per scenario — on a desktop, and on a phone where the layout differs
+  there — and what it shows, what to look at and why this case;
+- its steps beside it, the one under way written out large under the video
+  (and as the video's captions in full screen); tap a step to jump there;
+- checks marked ✓ or ✗;
+- **take over** on every step: that page, signed in as that user, to go on by
+  hand.
+
+Each feature has one demo page, `/__sclaude/demo/<feature>/`, with every demo
+it ever had, as versions: a full demo and the deltas recorded before it — a
+delta is a short recording of only what changed for a user, kept each time the
+demo is recorded again after a change. On top the current version, marked
+**CURRENT**: since when, what changed in it — between which stages
+(`2-code → 2-code`, `2-code → preview`), by which commits, the change in a
+sentence, its videos — and the whole feature. Below it the history, newest
+first: each earlier version marked **OUTDATED**, with the time it was the
+current one (from — to, and how long), its videos folded. The feature's
+Telegram topic keeps only the current version: a new full demo deletes the
+earlier ones there — all but a message older than 48 hours, which Telegram
+does not let a bot delete. `/sdemo delta` records one
+by hand; when nothing changed for a user, it records nothing. The page is
+linked from the proxy's list of features, under the feature, and from its
+process map.
+
+`/sdemo ac` walks through the acceptance criteria in the issue instead, a
+scenario per criterion (or a few together), and names the ones no page can
+show. `/sdemo live` plays the same in the laptop's chrome-debug, a window per
+user with cookies of its own: ⏸ on the page hands it to you, ▶ goes on, ⏭
+goes to the next scenario, ⏹ ends the script and leaves the windows signed
+in. `/sdemo links` gives plain
+links instead — one per scenario, signed in, with what to check under it —
+and `/sdemo links open` opens them in chrome-debug, a window per user, closing
+the previous demo's windows.
+
+The links are for where you are: on the laptop `http://<feature>.localhost:3000/…`;
+when a device of your tailnet has traffic now — you are on the phone — the
+address the bot opens features at on a phone (the `tailscale serve` name, or
+the tailnet address). Say "I'm on the laptop" or "on the phone" and it follows
+that instead; the other place's link is given at the end, when there is a
+phone address at all (`tailscale serve` or the tailnet's).
+
+The videos are H.264 when `ffmpeg` is installed (`sudo apt install ffmpeg`),
+which every browser and Telegram play; without it, the recording's own WebM,
+four times the size, which Safari before 17.4 does not play. A demo is kept in the feature's `.sclaude/local/demo/`.
+
+`skills/sdemo/demo.py` does each part by hand: `play <script.mjs> [--live]`
+plays a script, `replay` plays the last one again, `stale` says whether the
+code changed since the last demo,
+`link <email> <path>` makes one link, `open <email> <path>…`
+opens links in chrome-debug, `users` lists who can sign in and `criteria`
+prints the criteria.
+
+---
+
+*Generated from [`docs/tools.md`](https://github.com/personalautomation/SClaude/blob/main/docs/tools.md); edit it there, then rebuild with `wiki/build.py`.*

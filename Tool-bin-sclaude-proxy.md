@@ -1,0 +1,168 @@
+One address per feature: `http://<feature>.localhost:3000` reaches that
+feature's dev server, whatever port it really uses. Chrome resolves every
+`*.localhost` name by itself, so there is nothing to configure.
+
+```bash
+systemctl --user enable --now sclaude-proxy.socket   # install.sh does this
+```
+
+- `<feature>.localhost:3000` — that feature. One that is not running is started,
+  with a page that waits for it.
+- `localhost:3000`, or the machine's Tailscale address — the list of features.
+  From another device, choosing a feature makes the bare address serve it from
+  then on.
+- Under each feature and main, a line for each web tool of its own: its
+  Supabase Studio and Inbucket while its database stack runs, Code Server
+  opened on its tree (started on the way when it is down; from this machine
+  — the phone has its own through the gate), and its process map.
+- `localhost:3000/__sclaude/flow?f=<feature>` — the feature's process map: the
+  whole cycle as BPMN, with where the feature stands lit and, beside it, the
+  actions open to it now, each with its command and the place on the map it
+  leads to. It follows the feature as it moves (every few seconds). The list of
+  features links it on a line of its own, "<feature> — Process map (BPMN)",
+  and under main the same line opens the whole cycle with no feature on it
+  (`/__sclaude/bpmn`). The panel beside it switches between **Actions** and
+  **History**: every place the feature stood on, when and for how long, and
+  the arrow it came in by — with who took it (you, a setting, sclaude's own
+  check, the session, QA, GitHub, or nobody answering), how (the terminal or
+  the phone, a key of sclaude's tab, the setting's value) and what was known
+  then (findings, the tests that were red). ▶ by a map's heading plays how the feature went on
+  that map — a clock on each place counting its time, then the arrow it took,
+  a friction review or a change to sclaude jumping to its own map and back;
+  by those two maps' headings a list chooses which pass to play. While it
+  plays the History follows it, and a click on a line plays from there. The
+  history starts with sessions run since sclaude keeps it. Checkboxes above
+  the maps put in each block what it took: ✋ your input — each message to
+  Claude after its turn, each answer to its question or to sclaude's, each
+  command run on the feature at the terminal — Claude's cost in dollars, and
+  ⏳ how long a question waited for your answer, Claude's or sclaude's, nights
+  included, ♻ how many times Claude's prompt cache had expired and a
+  conversation's context was written to it again (usually after a long
+  pause), and ⏱ how long the feature stood on the block, every stay added
+  up — what sclaude has going now (a step, a sync, a friction review, a
+  regression, the wait for the merge or QA) counted up to now; ⚠ when
+  something ended with no end written (a Ctrl-C, a terminal that died) and
+  its time is a guess — with ×3
+  when it was entered three
+  times (not on the cycle at a glance, whose blocks stand for several
+  places); a block with none shows none. They sit inside the block, in its
+  corners (a start or an end, a small circle, has them in a line under its
+  words): ✋ and ⏳ together at the bottom left, the cost at the bottom
+  right, ⏱ at the top left; a block whose own text fills four lines gives up
+  its last line of description to make room, and gets it back when the
+  checkboxes are off. Each checkbox shows the whole feature's
+  total beside it, and every map's heading its own — a map nothing was
+  counted on, such as a friction review put off with no session, says its
+  zeros. While a map plays, its blocks count up instead:
+  what was played there so far, and on the place playing now its own share
+  after a plus — ✋ 3+2 is three before it and two in it, its time on the
+  player's clock; the totals come back when the play ends or is stopped. Off
+  the play, the step going on now is shown the same way on its own
+  map when it was entered before: what the earlier stays took, then its own after a plus. The player plays at ×0.5 to ×16;
+  its "this map only" box keeps a play on the map it started from, the friction reviews,
+  regressions and syncs left out rather than opened on their maps — a steady view to watch or
+  record. The box is remembered, and ticking it during a play starts that play again.
+- `localhost:3000/__sclaude/dora` — the product's metrics, linked under main
+  as "main — DORA metrics": DORA, delivery, development quality, Claude's work
+  and token efficiency. Production deploys and builds come from Vercel, each
+  change's first commit from git and GitHub, failures from the rollback
+  comments sclaude writes on an issue, sessions, tokens and dollars from
+  Claude Code's transcripts (its own cost record), and the rest from the cycle
+  records, the review log and the issues' acceptance criteria. It is rebuilt in the background whenever `sclaude` starts in
+  the product and the page is over six hours old (`SCLAUDE_DORA_EVERY`, in
+  seconds), and at once when a feature is finished; an open tab reloads
+  itself hourly. Every step's header prints it under the feature's address,
+  and in the Telegram Mini App it is "🗺 Process map" in a feature's actions and
+  on its card, which starts the feature's dev server too (and gives it one
+  first when it has never had one).
+
+On either map, pointing at a block, an arrow or a command lights it and what
+it touches — a block its arrows and their other ends, an arrow its two ends, a
+command the place it leads to, a block the commands open there — and fades the
+rest, with a note on what it is and does. A click keeps it lit, Ctrl-click adds
+more (the lit things add up), and Esc or the floating button clears. On the
+printed page the commands' names are also pinned beside the maps, so both are
+read together; unpin them from the list itself or from the heading of the
+commands' section.
+
+Different addresses rather than different ports keep features apart in one
+browser: cookies ignore the port, so on ports alone signing in to one feature
+would sign you out of another.
+
+**Signed in without a password.** When the product's `.sclaude/config.json`
+names its route for email links (`"devLogin": {"path": "/auth/confirm"}`, the
+route that verifies `token_hash`), a feature in the list opens signed in as
+you: the first line of `~/.claude/sclaude/dev-login`, else your
+`git user.email`. "without signing in" beside it opens it as it is.
+On a feature with a local database of its own you can sign in as anybody in
+it:
+
+- "as another user" beside the feature (`/__sclaude/users?f=<feature>`) lists
+  that database's users, a sign-in link each;
+- `http://<feature>.localhost:3000/__sclaude/login?as=<email>&next=<path>`
+  signs in as that user and opens `<path>`, dropping the session the browser
+  had there. Both are URL-encoded: `qa%2Badmin%40example.com`, not
+  `qa+admin@…`, whose `+` reads as a space. Ask a step's session for links to test a feature as some user
+  and it gives you these.
+
+Only users that exist are signed in, never created. On a shared environment
+only your own address signs in, and on a protected one nothing does.
+
+Only this machine and your Tailscale network are let in; anybody else on the
+same Wi-Fi gets `403`. `SCLAUDE_PROXY_ALLOW` replaces the list with networks of
+your own, comma-separated.
+
+`sclaude dev` in the main checkout serves it at `main.localhost:3000`.
+
+## The bot as an app in Telegram, with no Tailscale on the phone
+
+While phone access is on, the bot's menu is a Telegram Mini App: "☰ Menu" by
+the input box opens it, and "📲 Open in the app" on a feature's card opens it on
+that feature. Inside it, a feature's "📲 Phone" opens the feature itself full
+screen, with an address bar of its own, and code-server opens on the worktree
+the same way. The phone needs nothing but Telegram; Telegram Web on a computer
+works too.
+
+Telegram does not tell the app which topic "☰ Menu" was pressed in, so that
+button first asks which feature, or the whole machine. "📲 Open in the app" on
+a feature's card opens the app on that feature: 📋 Sclaude is its
+card, 🌐 Chrome and 💻 Code-server open it and its worktree (code-server's screen
+shows its password), and "📍 Choose a feature" moves to another or to the whole
+machine. The card in the app has a button to a row: ▶️ continue the step, named
+by where the feature is; ⚙️ other feature actions, chosen right there and grouped
+by the step each leads back or on to, with the current step marked; 🌐 open the
+browser on the laptop; 📲 show the app here; and starting or stopping its dev
+server. Under the session's state it says how many minutes its prompt cache has
+left — going on with the session past them pays to write the whole conversation
+into the cache again. Continue and the actions start nothing beside a step at
+work or a question waiting for you.
+
+It works through `tailscale funnel`, which publishes
+`https://<node>.<tailnet>.ts.net:8443`. A gate in front lets in only your
+Telegram account (the one in `KEEPAWAKE_CHAT_ID`), checked by Telegram's own
+signature, and sends everyone else away with `403`.
+After sclaude updates itself, the app picks up the new code on its own: the
+gate closes once nothing is loading and starts again on the next request,
+and you stay signed in.
+
+Phone access is off until you turn it on, and off again after the machine
+restarts. Turning it on takes a few minutes — sometimes five — before Tailscale
+publishes the address; the bot says it is waiting, offers the app nowhere until
+then, and changes that message when the app can open. Turning it off from the
+app asks first and closes the app.
+
+Turn it on with `/phone` or the chat's "Phone access" button, off in the app's
+Settings. The first time needs, once:
+
+```bash
+sudo tailscale set --operator=$USER    # lets the bot run `tailscale funnel`
+```
+
+Funnel also has to be allowed for the machine in your Tailscale policy; if it is
+not, the bot shows Tailscale's answer with the link that turns it on. A product
+that signs people in through a provider with a list of allowed redirect
+addresses (Supabase Auth, OAuth apps) needs the funnel address in that list.
+
+---
+
+*Generated from [`docs/tools.md`](https://github.com/personalautomation/SClaude/blob/main/docs/tools.md); edit it there, then rebuild with `wiki/build.py`.*

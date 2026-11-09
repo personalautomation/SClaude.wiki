@@ -1,0 +1,314 @@
+**A regression's fix reaches the pull request before the review.** A fixing
+session commits and is not told to push, and the review reads only what the
+pull request carries: its threads hang on the pull request's lines. So
+`run_step` pushes such commits (`regression_push_fix`) before the local
+review of step 4's next session, as the step's close already did; four of
+them once left the review saying it had not run, for a person to push.
+
+**Who reviews is the project's choice** (`review` in `.sclaude/config.json`,
+`project_review_mode`): the review workflow on GitHub, a review on this
+machine (`local`: read-only `claude -p` passes, `local_review.sh`, before each
+of step 4's sessions, posting their findings on the pull request), or none
+(`off`). When the review left nothing — no finding, no comment, every check
+green — step 4 opens no session at all and closes at once, saying which of
+the three it was.
+
+**Step 4 opens on its own gate.** The gate every session of step 4 ends on,
+`review_close_gate`, also opens the step (`entry`): the local review's pass,
+the wait for the review in Actions, a rerun after the review ran out of
+quota, the report and the history's ways are one code for both. Only the
+question differs, and on purpose: on the way in it is `pr_context.py
+--state` (`review_state`), which counts a person's comment anywhere and opens
+a session on a pull request it cannot read, since a wrong "clean" there skips
+the only look at what people wrote; on the way out it is `--close`
+(`close_state`), which reads threads and checks only, and lets the step close
+on what it cannot read, so that a network fault does not hold it shut. On
+the way in the gate asks nothing and opens no session itself: a session is
+run_step's to open, and the questions after a session ([g]'s ceiling, "Close
+step 4 anyway?") have no session before them yet. A step with a session of
+its own already, or a review sent back (`review_skippable`), is not closed
+there and the pull request is not asked at all — nothing waited for, no
+rerun after the review's quota — only the local pass runs for its count, or,
+once the person ended the search, the open threads are counted. On
+the way in the local pass comes before any wait, and threads it left open
+once the person ended the search are open whatever `--state` says, since
+that word does not count the review's own threads; run_step reads that the
+search ended and counts them once, for the way in and for the gate
+(`REVIEW_KNOWN_COUNT`), and a count it could not read opens the session.
+The ways written follow where the feature stands by its history
+(`review_entry_place`). Before step 4 (on the draft pull request), they
+start there. Left in the gate by an earlier entry, they go on from the
+gate's place. At the session already (resumed, a fresh session for the
+next round, sent back to it by the gate), or past step 4 (a hand-back, a
+rollback, a return from a held production), none are written (`quiet`).
+On the map this is one block, "Anything left open?", which the draft pull
+request leads to.
+
+**The local review's keys are boxes the person can see.** While a pass runs
+(`local_review_wait`), `s` ends the search for new findings
+(`steps.review.enough`) and `g` lets the review go on by itself
+(`steps.review.go_on`, `review_go_on`); `s` is pressed again to take it back,
+`g` goes round auto → on → off (below), and the status line draws both as
+boxes until they apply — a word given twenty
+minutes into a pass is otherwise forgotten by the time the pass ends. With `g`
+ticked `review_close_gate` asks nothing: a pass that did not run runs again
+(`REVIEW_GO_ON_RETRIES`, ten in a row, then the question: one that keeps
+failing has a reason the person must see), the 1-3 choice after the search
+ended is "check the fixes", and what is open goes back to a review session
+— `REVIEW_GO_ON_ROUNDS` (30) times a step 4 (`steps.review.go_on_rounds`,
+`review_go_on_round`, counted afresh each step 4 and on a press of `g`), then
+it is off for that step 4 and the person is asked "Back to a review session
+for it?", a session sclaude closed included: rounds that never
+converge would otherwise go on paying all night. Before each retry of a failed
+pass it waits `REVIEW_GO_ON_PAUSE` (60s) times the retry's number, so a
+failure that lasts — a usage limit, the network — does not spend the retries
+in a minute; the wait shows the box, and `g` takes it off and asks at once.
+The friction review after each session of step 4 — a review session's, a
+sync's with main, a regression fix's — would stop them all the same
+— a plan-mode session waiting for its plan's approval — so under `g` it is
+held (`friction_hold`, `steps.review.friction_held`): the log stays, each
+later session's refusals added to it, and step 4 goes on to its next steps. A friction review asked
+for by a command typed at a terminal — `sclaude friction`, `sclaude sync` —
+is never held: the person is there — and so is one from the phone's menu,
+which opens it in a tab on the laptop and answers its session over Remote
+Control. Started with no terminal (a timer, the bot off WSL), it may be, and
+a review it cannot hold — a re-read, one cut off and resumed — waits for the
+terminal.
+The first friction review after the box comes off reads all of it — the next
+session's — and at the latest `friction_before_retro`, which `sclaude done`
+runs before the retrospective, whatever `g` was: every review still owed, one
+held, one cut off and never finished, or a log no review read (keyed
+`unread-N`). The retrospective reads the logs and the clean-up removes them,
+so this is their last reader; with nobody at the terminal the retrospective
+and the clean-up wait for it, the topic told (`friction_owed` puts the feature
+there on the map). It runs one review at a time until nothing is owed — a
+review resumed reads only its own batch, so the log can still be owed after it
+— in the fresh run after a retrospective (`done_fresh`) too, whose log is the
+retrospective's own and would go with the tree. It holds nothing it runs,
+whatever `g` says (`FRICTION_NO_HOLD`), and leaves the box alone. Any friction
+review that reads the log reads what was held, and clears the held key. Not
+approved for the person: that plan is their yes to loosening a rule.
+
+Without `g`, a pass that did not run asks whether to go on unreviewed, and a
+"no" runs the review again instead of leaving: the person was there and wants
+the review, and leaving made them type `sclaude` to get it. `s` is cleared
+when step 4 closes or the cycle is sent back; `g` is not. It has three states
+in `steps.review.go_on`: `true` and `false`, the person's own, which outlast
+step 4 closing and a hand-back — to them it is all one review, the sessions
+only rotate to save context — and `null`, where the project's `sleep_mode`
+decides (`project_sleep_mode`): `on` always, `off` never, `auto` while an
+/isleep night over every session is on (`night.py active`) — not an
+`/isleep here` one. `g` goes
+round the three — auto → on → off → auto (`review_go_on_toggle`) — by the
+state kept, not by what the night makes of auto, so a press means the same
+however the box was drawn; the box shows `☑`, `☐`, or for auto `auto ☐`,
+`auto ☑ (night)`, `auto ☑ (sleep_mode)`. The 30-round ceiling turns it off
+for that step 4 only (`steps.review.go_on_ceiling`, drawn `☐ (30 rounds)`),
+cleared with the rounds' count when step 4 closes or the cycle is sent back,
+or by a press of `g`. A press at the ceiling always turns `[g]` on — the box
+was drawn off, so on is what the press asks for — and that on is the person's
+from then on. `g` during the retry wait is a press like any other and writes
+`false`.
+
+While a review session works in its own tab (the tab wait in `claude_launch_once`), the terminal
+sclaude waits in takes the same boxes: the launch hands it `PANE_KEYS` in its own subshell (`pane_keys_for`), so no friction review after it inherits them, and
+`review_pane_keys` draws `[s]` and `[g]` and takes their keys once a second,
+reading the state when a key is pressed and every ten seconds. `[s]` said there ends the search as in a pass: after the session sclaude asks whether to check its fixes, or checks them with `[g]` ticked.
+
+**A session closed, reopened or kept on the person's word.** Every session
+sclaude starts in a tab gives sclaude's own tab keys of its own (`session_keys`
+in `pane.sh`, called by the same tab wait before the caller's `PANE_KEYS`, which
+get any key it does not take). They change nothing in what follows a session:
+forward is the session's own end, again is the person's `/exit`. The letter
+says which, the case says when. The word is a file named by the session,
+`$TMPDIR/sclaude-ctl-<session>` (`session_ctl_file`), because the ones that act
+on it are other processes, or come after a code reload:
+
+- `n` writes `next`. The watcher (`session_watch_start`) writes the done
+  marker itself, drops a review round's marker, and ends the process. For the
+  retrospective it writes none, since its marker means "nothing to act on".
+  In `session_ended` the session counts as one sclaude closed, and
+  `session_take_as_done` gives the answers that end steps 1 and 2 in the
+  session. For step 2 it marks the gate, the yes that `after_step` reads.
+  For step 1 it marks the gate, so `capture_plan` takes the `ExitPlanMode`
+  call left unanswered when the session was closed. A call the hook refused
+  has its answer, so it is never taken. An answer written after the press
+  (`steps.plan.taken_at`, the time of the watcher's marker, to the fraction
+  of a second) does not count,
+  because Claude Code may record the call as interrupted as it goes. The point is the turn this saves: an
+  approval given in the dialog is read with the whole conversation behind it.
+- `N` writes `next-later`. It is closed and ended exactly as `n`, and
+  `session_watch_stop` also leaves `$TMPDIR/sclaude-stop-<pid>-<start>`
+  (`stop_file`). The pid and start time are sclaude's own, which its
+  subshells share and a code reload's `exec` keeps; a mark left by a run
+  that never reached a stop is not taken by a later sclaude given the same
+  pid. It is a file rather than an exported variable, because the
+  sessions launched before the stop copy the environment, and a sclaude run
+  inside one of them would stop too. `stop_asked` stops the run at the entry
+  of the next `run_step` or of `remind_prod`. An `auto_return` reaches `run_step` too, and stops
+  there, so its caller says what to do by hand.
+- `r` writes `restart`: the step goes again at once, as `R` and the next
+  `sclaude <feature>` would make it go later. The watcher treats the
+  reopened conversation as a resumed session's watcher does: it takes off
+  any marker, and counts nothing written before the reopening, an approval
+  included. It then writes `restarting` and ends the claude process. Left to
+  `claude_launch` alone, the watcher would still hold the old "its work is
+  done" and close the reopened conversation within a poll. As after any
+  resume, a session that does not write its marker again ends as one a
+  person left. Without a watcher, the key writes
+  `restarting` and ends the process itself. `claude_launch` then opens the
+  same conversation again with `--resume` and no prompt, in the same loop
+  that brings a session back after a usage limit. A restart word left over
+  from an earlier launch is dropped as a launch begins.
+- `R` writes `later` and ends the process as `/exit` would. For a step's
+  session, `session_ended` drops any marker, runs what follows an `/exit` up
+  to and including the friction review, and returns before `after_step`. The
+  next start resumes the recorded session. For any other kind,
+  `session_watch_stop` exits sclaude at once, as a closed terminal would.
+  Each of those kinds is opened again where it was by the next run, which
+  finds its record unfinished.
+- `k` is a state rather than a word about the end, so it has a file of its
+  own, `$TMPDIR/sclaude-keep-<session>` (`session_keep_file`), and `r` leaves
+  it standing. The watcher closes nothing while it stands. Its marker stays,
+  so an `/exit` then reads as a session that finished — unless `r` reopened
+  it meanwhile, which takes the marker off as any resume does.
+
+Every key is pressed twice within five seconds, and `n` and `N` are two
+different keys. The first press is said in yellow on the status line
+(`session_keys_tail`), not as a line of its own, and another key takes it
+off; so is `k`'s box, which turns green when ticked. `n`, `N`, `R` and `k` need a live watcher.
+`session_watch_start` marks one with `$TMPDIR/sclaude-watch-<session>`
+(`session_watched_file`), which holds its kind and its pid. The watcher takes
+the mark off when it closes the session itself, and a mark whose pid is gone
+offers nothing: a launch after the close (the workshop's reopening) or after
+a sclaude that was killed is not offered keys that nothing would carry out.
+`session_watch_stop` tells a step's session from the rest by the kind it was
+given.
+
+**A session's context is bounded per round, not per session.** On one pull
+request five rounds of fixes ran in one conversation, and every file each fix
+read stayed in its context. The session now fixes through subagents and keeps
+only the coordination. It fixes in place a finding of a line or two, and a
+round whose findings all sit in a few dozen lines it has already read: a
+subagent would read them again, and the context limit below bounds the
+conversation anyway — sessions that fixed such a round themselves reported it
+as a deviation every time. Once
+the automatic review closes every thread it fixed and posts new ones, it writes `.sclaude/local/feature/review-round` and
+stops. A watcher started beside every review session sees the file and ends
+the `claude` process (found by `--session-id`/`--resume` and its id). Claude
+Code may carry a running conversation on under a new id, in a new transcript
+that holds all of it, and end the old one on a `continued-in` entry; the
+process keeps the id it was launched with. Everything that reads a session's
+transcript follows that chain to its last file (`chain` in `session_end.py`,
+`session_transcript` in `state.sh`), the watcher on every growth of it, a
+`--resume` opens the last id, and the workshop's write guard takes the launched
+id from `SCLAUDE_SESSION` as well as the one Claude Code reports. Then
+sclaude reads how full the session's context is (`review_context`, from the
+status line's file) and when it last asked the model (`requested` in
+`session_end.py`). The same conversation takes the new findings while both
+hold (`review_keep`): its context is under `REVIEW_CONTEXT_MAX_PCT` (40%),
+and its last request is younger than `REVIEW_CACHE_TTL` less
+`REVIEW_CACHE_MARGIN` (an hour less five minutes) — Claude Code caches a
+conversation for an hour, and one resumed after that sends its whole context
+again uncached, which costs more than a fresh session. Otherwise, or when
+either figure cannot be read, the run is recorded in the issue as "fixes
+confirmed", its friction review runs, and a fresh session opens. A review on
+this machine writes no round marker: its session ends on its done marker,
+which closes its run in the issue and runs its friction review as any
+session's end does, and `review_reopen` then asks `review_keep` the same
+question when the threads left open are all new ones — kept, the same
+session is resumed with the round counted; otherwise a fresh one opens. Its snapshot of the pull request lists only the review threads still
+open — the resolved ones are counted, not repeated — so the new round starts
+with the new findings and nothing else.
+
+**Rounds that stop converging are said, once.** The report after each round
+ends on a verdict from the findings per round. When it says "Not converging"
+over four rounds or more (`stuck` in `review_report.py`), the next fresh
+session is preceded by a warning in the feature's topic that names the keys
+ending the search — `s` while a review pass runs, ⏭ on the topic
+(`review_stuck_say`); the terminal has the verdict in red under the report and
+`[s]` on every status line of the review, and is not told again. Said,
+not asked: what is open goes back to a review session unasked once the last
+one closed itself, or with `[g]` ticked (`review_close_gate`; a session the
+orchestrator closed by `review_reopen`), and the person ends the rounds with
+the review's keys — `s` or ⏭ for the search, `n`/`r` in sclaude's tab at
+once. A session the person left (`/exit`, Ctrl-C in sclaude's tab;
+`SESSION_EXITED`) with `[g]` off holds the rounds there: the step stays
+open until the next `sclaude <feature>`. Sent back unasked, it reopened the
+same conversation within seconds when it had committed nothing. A question here
+("Back to a review session for it?") once held the rounds until somebody
+came to answer it, though the keys already said everything it asked; it is
+left only at `[g]`'s ceiling below. Before the keys, one two-line change took
+fifteen rounds unasked through a morning, the box unticked and its line
+promising a question; the status line now says what each key does. On one
+pull request the verdict said "Not converging" eighteen rounds in a row, each
+followed by a fresh session, until the person stopped it by hand. The same
+warning follows "the fixes are feeding the review" said two rounds running,
+after four rounds or more (`feeding_streak`): the count can fall and the rounds
+still go on, each on the last one's fixes — four fresh sessions in a row once
+rewrote comments the one before had written. Not on one round: a last finding
+that happens to sit on an earlier fix says it too.
+
+**A round opens with its findings and goes on with their fix.** Each row of
+the report is one review run, read in the cycle's order: `find` (when the
+run started, how long it took, what it cost, what it found and how much of
+that sat on earlier fixes or repeated a decline), `fix` (the session that
+answered those findings, its time and cost, and what it declined — the
+fix is where that is decided) and `result` (fixed, waiting). The session that answered a run is the one with a launch after
+the run began and before the next one did — its start, each launch that gave
+its cost, the launch taken up again (`resumed`), and the moment a launch took
+up the next round itself: on GitHub one that `sclaude checks` answers red may
+go on to that run's findings, so `cmd_checks` keeps the red and writes it as
+`took_up` when the same launch waits for checks again — a launch that hands
+the findings on, or only had a red CI check to look at, does not
+(`run_took_up` in `steps.sh`) — never the one merely going when the run
+began, which is the launch waiting for the run of its own push (`fixers` in
+`review_report.py`); one that answered several runs
+labels them `N.1`, `N.2`. The fix's time runs from that launch to the next
+run, or to the session's end (`fix_window`). The report once
+paired each fix with the run after it, so the findings of the pull request's
+first run stood alone in a row `before` and the session that fixed them came
+next, with a cost and no findings.
+
+**What a round cost is in two parts.** `find cost` is the review run's own
+cost: each pass on this machine is a headless session sclaude names, and
+Claude Code's account in its transcript, subagents included, is read by the
+journal's `session` (`pass_cost` in `review_report.py`, `read` in
+`claude_usage.py`); a pass the person stopped, or whose answer was not
+taken, is journaled as `spent` for its cost alone (`spent` in
+`local_review.py`), never as a reviewed head. The workflow's review runs on
+GitHub and shows `—`, which is what will never be known. `fix cost` is the
+fixing launches that began after the run and before the next one
+(`cost_at`, `run_cost` in `steps.sh`; `fixes_per_round` — on GitHub a launch
+waits for the run of its own push and ends after it, but began on the run
+before), so a launch that pushed nothing adds to its run instead of
+shifting the rest. A value that will come and has not yet is `w`: the
+run still going, findings no session has begun to fix, the launch running
+now, whose cost is taken when it ends. A round's `result` is `w` until its
+fix has ended. The total is where the review stands now: the sums of what is
+known, a `w` left out until it comes, and where every thread stands. The process map prices the passes from the same journal, on their
+own block. The report once showed the fixes alone under `cost`, the reviews
+left out, and put a session's whole spend on its first round after every
+session.
+
+**A second pull request starts its own report.** A feature reopened after
+its merge — a retrospective's fixes, a rollback — goes on under a new pull
+request, in the same state and journal. The report counts only the review
+sessions still going when that pull request opened, and the review runs after
+it (`pr_created` in `review_report.py`, less two minutes for this machine's
+clock); when that time cannot be read, no verdict is written. The verdict and
+its warning are kept per pull request (`steps.review.stuck_pr`, `stuck_said`).
+A rollback or QA's hand-back reopens the feature at step 4, whose session
+opens the new pull request, so step 4 records it on its way in and before it
+closes (`capture_reopened_pr` in `github.sh`). Counted with the new
+one, the merged one's rounds, whose threads the report no longer reads, showed
+as rounds that found nothing, and the new pull request's first findings were
+taken for a review that stopped converging.
+
+**Leaving step 4's session does not close it on its own.** After the session exits, the step closes only once the automatic review has finished with the pushed head and left nothing open: no check running or red (the findings check among them) and no unresolved review thread (`pr_context.py --close`). Otherwise sclaude waits for a running review and sends what is open back to a review session, unasked; a session the person left themselves with `[g]` off holds the step open instead, and the question — back to a session, then closing anyway — is left only at `[g]`'s ceiling. Two questions of the review on this machine stay: the 1-3 choice once the person ended the search (check the fixes, close, leave it), and "Go on with this head unreviewed?" after a pass that did not run. `[g]` answers the first itself, and takes the second's place for `REVIEW_GO_ON_RETRIES` (ten) retries with growing pauses, then asks it.
+
+**Every commit a step's session makes names it.** sclaude launches claude with `core.hooksPath` pointed at `sclaude/githooks` through `GIT_CONFIG_*` in that process's environment only; its `commit-msg` adds `Sclaude-Session: <id>` — the id the issue's table and `claude --resume` use — at the end of the trailer block, and every hook there then runs the project's own hook of the same name. A row in the issue finds its commits with `git log --grep=<id>`. Commits made by hand are untouched.
+
+---
+
+*Generated from [`docs/sclaude.md`](https://github.com/personalautomation/SClaude/blob/main/docs/sclaude.md); edit it there, then rebuild with `wiki/build.py`.*

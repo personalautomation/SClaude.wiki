@@ -1,0 +1,48 @@
+One command that knows every feature in progress, remembers which step each is
+on, and launches `claude` with the right model, permissions and prompt for it.
+
+```bash
+sclaude                 # the menu: features in progress, chosen with arrow keys
+                        # (none in progress: the issue list, with config last)
+sclaude new [name]      # start a feature at step 1 (--issue <n>, --create-issue, --no-issue)
+sclaude <name>          # continue a feature from its current step
+sclaude status          # every feature and its step
+sclaude actions [name]  # everything you can do with one feature, in one list
+sclaude doctor          # what this machine lacks, and how to fix it
+sclaude config          # the product's settings, each one explained; set <key> <value>
+sclaude dev [name]      # start a feature's dev server; --stop to stop it
+sclaude sync <name>     # merge the latest main into a feature's branch
+sclaude news <name>     # what has happened on the pull request
+sclaude preview <name>  # deploy the branch to a preview
+sclaude rollback <name> # put production back to the release before this feature
+sclaude regression <name> prod  # run the production tests again; green (or no production tests) lifts a hold
+sclaude replan <name>   # take a feature back to step 1 and plan it again
+sclaude parts <name> stop  # a feature built in parts ships with the parts built so far
+sclaude return <name> [reason]  # send a finished feature back to step 4
+sclaude reset <name>    # start the current step over, forgetting its conversation
+sclaude done <name>     # clean up after the merge: worktree and branches
+sclaude drop <name>     # abandon a feature and remove its traces, here and on GitHub
+sclaude propose         # send your commits to sclaude as a pull request
+sclaude workshop        # a session that changes sclaude with you, in a worktree of its own
+sclaude update          # take sclaude's latest main (updates on notify or off)
+sclaude core-send       # in a feature's tree: send the workshop change you held back
+sclaude core-open       # run by a session: open the feature's workshop to change sclaude
+sclaude core-ready      # run by a session: its change there is reviewed; publish it at the end
+```
+
+The tab sclaude runs in is named for the feature it is on, as its Telegram
+topic is: `<slug> · <repo>`.
+
+`sclaude --help` has the rest. In the menu, tick "show actions after choosing" to
+get every action for a feature in one list instead of remembering commands.
+
+## Pages
+
+- [A feature, start to finish](Using-A-feature-start-to-finish)
+- [Environments and databases](Using-Environments-and-databases)
+- [Switches](Using-Switches)
+- [What sclaude writes, and where](Using-What-sclaude-writes-and-where)
+
+---
+
+*Generated from [`docs/sclaude-guide.md`](https://github.com/personalautomation/SClaude/blob/main/docs/sclaude-guide.md); edit it there, then rebuild with `wiki/build.py`.*

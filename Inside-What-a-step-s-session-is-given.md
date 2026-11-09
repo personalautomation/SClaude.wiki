@@ -1,0 +1,63 @@
+**The orchestrator assembles a step's context, not the session.** What can be
+gathered deterministically is gathered before the launch and embedded in the
+prompt ready-made: for step 1 the issue and the manuals' tables of contents (a few dozen
+headings instead of reading thousands of lines), for
+step 3 a check on whether `.sclaude/local/feature/` got into the branch's commits, for step 4
+the PR's checks and both streams of comments. The session pays tokens for
+judgement rather than for gathering.
+
+Step 4 also gets what it could not have worked out itself: a green
+Claude review check does not mean the review happened. When the workflow file
+diverges from the default branch the action exits with zero in seconds having
+checked nothing — and the step once took such a tick for work done. The
+orchestrator computes this from the duration and the number of comments and says
+so outright.
+
+All of it is a snapshot at the moment of launch, and the prompt says so while
+leaving the commands for re-reading: changing the PR's state is exactly what step
+4 is busy with. If the gathering did not work, the block is empty and the prompt
+keeps its previous instruction inside itself.
+
+**Context is not carried between steps.** Every step is a new session, and
+`.sclaude/local/feature/plan.md` serves as the bridge, written at step 1 specifically to be
+handed over: compacting a long session costs more and preserves worse than a plan
+written for that purpose. Returning to an unfinished step goes through
+`--resume`, so an interrupted conversation inside a step is not lost — sessions
+are named with a UUID generated in advance (`--session-id`) rather than fished
+out after the fact.
+
+The review meanwhile goes on at its own pace while the session is closed: a
+reviewer adds a comment, a check turns red from somebody else's merge into
+`main`. So the return to step 4 is the only one that does not stay silent: the
+orchestrator looks at what has appeared on the PR since the step last worked and
+passes it as a prompt to `--resume`. If there is nothing, the return goes
+silently, as with the other steps.
+
+The count runs from the transcript's last entry rather than from the step's
+start. The difference is not cosmetic: step 4's session lives for hours and reads
+the PR all that time, so a comment that arrived mid-work has already been dealt
+with — from the start it would look new, and the session would be handed its own
+context to work through.
+
+A step is closed by a result sclaude checks after the session ends, not by the
+session saying it is done (`after_step` in `run.sh`). Step 1 closes on an
+approved plan whose text could be read back from the transcript; step 2 on the
+person's "yes, it works" **and** a green local regression — the yes given in
+the session's own dialog (`Accept work`, read back by `code_accepted`), or at
+sclaude's question after a session left with /exit; step 3 on a pull
+request that exists and carries every commit; step 4 on an automatic review
+with nothing left open **and** a green local regression. While the result is
+missing the step stays current. A session that ended by itself is sent back
+into the same conversation, told what is missing, up to `AUTO_RETURNS` (two)
+times; after that, or after a session the person left, the next launch returns
+to the same step. One more exception: **a merged PR closes steps 3 and 4
+itself** — the work is in `main`, the review took place, there is nothing left
+to check a preview on, and there is nothing to ask about. The next step starts
+at once, with no question. So every prompt tells the session what it ends with:
+say that it is done and stop — without offering the next step, because agreeing
+to it inside the session is impossible anyway, as it begins when the session is
+left.
+
+---
+
+*Generated from [`docs/sclaude.md`](https://github.com/personalautomation/SClaude/blob/main/docs/sclaude.md); edit it there, then rebuild with `wiki/build.py`.*

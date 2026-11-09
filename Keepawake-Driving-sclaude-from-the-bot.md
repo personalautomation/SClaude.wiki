@@ -1,0 +1,275 @@
+**The `sclaude` cycle can be driven from the bot too.** Not by emulating a
+terminal but by dividing the roles: the orchestrator stays the orchestrator, the
+bot shows its questions and passes the answers on, and the step's own
+conversation goes to the Claude mobile app.
+
+A question lives in a file rather than in a process (`sclaude/lib/core/io.sh`): the
+orchestrator lays it out in `.git/sclaude/ask.json` and waits for an answer from
+two places at once — the terminal where the question was asked, and the channel.
+Whoever answers first has answered. Hence **hot switching**: a feature was begun
+at the laptop, reached "Is step 'development' finished?", was left — and answered
+from a phone; the live process in the terminal prints the answer after the prompt
+and carries on by itself. The same in reverse: an answer in the terminal clears
+the question, and the bot settles its message on the next turn.
+
+**A question's message does not outlive the question.** Answered anywhere — by a
+button, by text, in the terminal — the message becomes the question with its
+answer and loses its buttons; a typed answer is deleted, since the question now
+shows it. Closed unanswered — the session was killed, a yes/no reply was neither
+and the question is asked again, a word a list refused, the repository is gone —
+the message is deleted. A typed reply the bot cannot tell an answer (neither yes
+nor no, a word for a list) goes on to the orchestrator, which judges it, and the
+message is settled by the record; a number the list lacks is held back with a
+note instead, since the orchestrator would refuse it out of sight.
+The disappearance of `ask.json` says only that the question closed, so an
+answered one leaves `.git/sclaude/closed/<id>.json` (reply and source) before it
+goes; the bot reads and deletes those records, and the orchestrator clears any
+older than a week for machines where the bot does not run. Telegram lets a bot
+delete only for 48 hours; an older message is edited to "no longer relevant"
+instead. The message id is dropped once the message is settled.
+
+A press carries the repository, not the question, so a press on an older message
+would answer whatever the repository asks now. The bot compares the message with
+the one showing the open question and answers any other with "already closed".
+
+**A channel and a topic per feature.** Features run in parallel, each under its
+own orchestrator, and one channel per repository let only one of them reach the
+phone: the second found it busy and asked the terminal alone. A function working
+on a feature declares `local ASK_SLUG="$slug"`, and its questions go to
+`.git/sclaude/ask/<slug>/` (`ask_channel` in `sclaude/lib/core/io.sh`); bash's dynamic
+scope ends the binding with the function. The binding begins only once the
+feature's worktree exists: the name and the GitHub issue `sclaude new` asks about
+go to the repository's channel. The bot reads the feature from the
+directory's name and, with Threaded Mode on in @BotFather, shows its questions in
+a topic of its own (`createForumTopic` in the private chat), named slug first —
+a phone shows about thirty characters of it — and the repository after it while
+the name stays within 48. A press is routed by the message it came from, and text
+typed in a topic answers that topic's feature; in the main chat text answers the
+question it replies to (Telegram's Reply), or the one question shown there —
+with several and no reply, the bot asks which. Replies to a command typed in a topic go back
+to that topic.
+
+What the bot knows of a feature — its topic and the message showing its open
+question — lives in the feature's worktree and nowhere else, in
+`.sclaude/local/feature/telegram.json`, which git and uploads leave out. The
+topic goes with the worktree: `remove_worktree` reads the record while the
+worktree is there and, once it is gone, leaves it in the channel's `ended` mark
+(`ask_record`, `ask_feature_end`), which also ends the binding. The bot deletes
+the topic's messages, then the topic, then the channel. The messages go by id:
+in a private chat a deleted topic leaves them standing in the chat's "All" view.
+So every message sent into a topic or typed there is recorded, one id a line,
+in `~/.local/state/keepawake/topics/<thread>` (`topic_ledger` in `state.py`):
+by the bot (`remember_in_topic`) and by `sclaude-notify`, which sends past it.
+What sclaude sends that way about a feature — regressions, QA's moves on the
+board, a quota or usage limit — goes to the feature's topic, and its text does
+not name the feature: the topic is the feature. Only when it falls back to the
+main chat, with no topic to go to, does `--as` put the name before it.
+`delete_topic` sends them to `deleteMessages` first, having taken the record
+aside by a rename, so an id `sclaude-notify` appends meanwhile starts a new one
+and is deleted on the next turn rather than lost. Telegram lets a bot delete
+only messages under 48 hours old; older ones stay in "All". So a
+feature asks nothing once its worktree is removed: `done` makes its offer about
+side worktrees first, and `drop` asks all its questions (worktree, branches, pull
+request, issue) before it does any of it. A worktree removed by hand takes the
+topic's id with it: its channel goes ten minutes later, and the topic is left to
+delete by hand. Telegram does not let a bot close a topic in a private chat, only
+delete it. The daemon's state keeps the repository channels' messages, and a
+feature channel's only while it has no worktree.
+
+**Notes: what the topic is told without being asked.** After each review round
+sclaude also says where the review stands: `review_report` in `review_gate.sh` has
+`review_report.py` write the numbers of the last finished review round to the file
+`SCLAUDE_REPORT_BRIEF` names, and `ask_notice` (`sclaude/lib/core/io.sh`) lays that
+text in the feature channel's `notes/`, skipping a text the same as the last one
+— the report is printed at more than one point of a round. The bot sends every
+note to the feature's topic in the order they came, each a message of its own and
+without a sound, and deletes it once sent (`keepawake/notices.py`); a message is
+never edited, so the topic keeps the history. A note the network kept back waits
+for the next turn, one older than a day is dropped, and the notes go with the
+channel when the feature ends. Notes go to the main chat only when the chat has
+no topics; with a topic not made yet, or the feature going, they wait
+(`note_topic`). A send that failed because the topic was deleted by hand makes
+the topic again, and what waits goes there. The module is separate from the bot's own modules, which
+pass it the channels and the way to a topic.
+
+The topic also follows what sclaude is doing. Every line `say`, `info`, `warn`
+and `alarm` print while sclaude works on a feature is appended to the channel's
+`notes/feed.tsv` (`ask_feed`, no process of its own per line); each turn the bot
+takes the file by renaming it and sends what gathered as one message, shorter
+than the terminal: headlines, warnings and alarms, not the indented detail under
+them, nor the lines an open question already carries. It is silent unless a
+warning or an alarm is in it and the person is not at the terminal that printed
+it — the same test of the terminal's last keystroke that keeps questions silent
+at the laptop. The feed goes only to the topic: with none yet the file waits,
+lines a failed send took go back to it for an hour (`FEED_KEEP`), and a long
+batch is cut by whole lines, never through an HTML entity.
+
+Each of these lines opens with its kind's icon, the one its tab carries
+where it has one (`phase_icon` in `steps.sh`): 🛠 a review fix session, 🔍
+the local review, 🧪 a regression, 🔧 its fix, 🚀 a deploy, 🧱 a friction
+review, ✅ a step done. A message that opens with such a line leads with its
+icon rather than the laptop's 🖥 (`OWN_ICON` in `notices.py`). And one step's
+lines are not mixed with the next one's (`feed_groups`): a step done ends the
+message, a start or resume begins a new one once the message holds another
+phase's line, and a warning printed while the next step is set up goes with
+the start it leads to. A step done that follows a friction review goes on its
+own: that review comes between the step's last session and its end.
+
+**The review's keys on the phone** (`review_keys.py`). The message that a
+local review pass started ("Local review started: PR #7, round 3") carries the
+two keys its terminal takes: ⏭ the last pass for new findings (`[s]`, which
+becomes ↩️ to take it back) and ⏹ stop now (`[n n]`, asked once more before it
+stops). The message that a fix session started carries the first alone: the
+round is the last, and after it the review only checks the fixes. A pass that
+only checks them has no buttons, as its terminal takes no keys. A press writes
+its word — `pass`, `back` or `now` — into the feature's channel
+(`review-said`, `SAID_FILE`), and sclaude takes it from there
+(`review_said_take` in `local_review.sh`): a pass's wait looks every second and
+acts as on the key, and `review_enough`, which everything else asks, takes it
+first; a stop with no pass running counts as the last pass. Which message has
+the buttons is kept in the channel's `notes/review-buttons.json`, with the pid
+of the sclaude that printed the line. The next phase line the topic gets — the
+pass or session ended, or anything else started — takes them off, so they do
+not pile up; a press on a message whose sclaude is gone is told the review has
+ended, and its buttons go too.
+
+Every session sclaude opens for a feature — a step, a friction review, a
+regression fix, the epilogue, the retrospective — tells the topic when it
+starts and when it ends, in one shape (`phase_line` in `steps.sh`, numbered
+over the seven of the cycle): "Step 4/7 review: fix session 2 started", "Friction
+review finished: after step 4/7 review, fix session 3". A step's lines name its
+session, since the step goes on after one ends — a review takes several — and
+the step itself is told once, when it closes: "Step 4/7 done: review". The
+review on this machine, which runs inside a step with no session of its own,
+is told the same way ("Local review started: PR #7, round 3", and at its end
+how many findings it leaves open), and so is a plan a session changed, by how
+much: "Plan changed · +3 −1 lines" — the lines that changed are printed in the terminal.
+A step 4 session is a fix session: it fixes what the review found. Its line
+says what it is handed — "Step 4/7 review: fix session 1 resumed · findings:
+2 not fixed yet, 4 new · red: tests" — and the "Step 4 is not done" warning
+where the last round left the review: "findings: 3 fixed, 1 declined, 2 not
+fixed yet, 4 new, 1 on lines since changed · 1 left to you · red: tests"
+(`brief` in `pr_context.py`). Both count from the fix session's last look at
+the pull request, its transcript's last entry: fixed and declined are the
+threads closed since, by the review confirming a fix or by a "Left as it
+is"; not fixed yet the ones it had seen and that are still open; new the ones
+posted since; left to you the threads the person kept. The fix session's own
+line keeps to its work: what is settled or the person's is left out. At its
+end, finished or ended, the line gives what the round left (`review_tally`,
+counted from the round's start, `steps.review.round_since`): "Step 4/7
+review: fix session 1 finished · 2 commits · findings: 1 declined, 5 for the
+review to check, 0 new". With the review on this machine its fixes are
+checked after it, so what it leaves of what it had is "for the review to
+check", not "still open", and "fixed" appears only when something confirmed
+a fix within the round. A round the review closed while the session goes on
+is told the same way: "Step 4/7 review: fix session 1, round 3 finished ·
+3 commits · findings: 5 fixed, 0 new". A regression sends one line when it
+starts and one when it ends ("Regression failed: local, on e2e: <the failed
+specs> · 11/12, 14m 03s"), with a sound only when it is red. A preview deploy says when it starts and
+how it ended ("Deploy finished: preview · <its address>", or failed after
+every try, with a sound); production, which begins with a question, says only
+how it ended. The commands a deploy runs stay in the terminal, and with the
+question they are what it rests on.
+"Finished" is a session
+sclaude closed on its report; "ended" one a person left, which says nothing
+of the work being done (`session_closed` in `session_watch.sh`). A detail rides on the
+same line only where the reader needs it: how many friction entries a review
+has, the regression part a fix is for, that a fix goes back to the session of
+the last one, a retrospective that found nothing to act on.
+
+**The menu, split by where it is.** In a feature's topic there is nothing to
+choose: the topic is the feature, so the menu there is the feature's card —
+step, session, links, dev server, code-server (`?folder=` opens the worktree,
+whichever project the server started on) — with buttons that act on it
+directly. The card is the topic's first message; "Menu", `/menu` or text that
+answered nothing bring a fresh one, and the old goes. It is not pinned: a pin in
+a topic of a private chat announces itself in the main chat. A card's buttons
+name the feature in their data when it fits 64 bytes and leave it to the topic
+otherwise. The main chat keeps what is not about one feature: sleep, status,
+Chrome and the list of features, code-server, the repositories and their
+features — a press on one opens its topic — and Settings. Without Threaded Mode
+the card stands where the feature list was, with a way back to it. With phone
+access on all of this lives in the menu app (below), and the chat's menu and a
+topic's card are each one button to it.
+
+The main chat holds one menu at a time, and so does each topic (`screens`, by
+thread): a menu sent anew —
+by a command, "Menu", or a word the bot did not know — replaces the last, and the
+typed command goes. A menu that did something rather than lead elsewhere is
+edited into what it did, without buttons, and stays as a line of history, as an
+answered question does.
+
+The bot's own questions are settled the same way: the sleep warning becomes
+"extended until" or "will sleep" when the deadline moved, by a press or without
+one, and goes once its deadline has passed. No message about sleep outlives its
+truth: each answer — to the warning, /extend, /sleep, the keepawake menu, the
+question about forgotten holders — is kept with its expiry (`sleep_trail` in the
+state) and goes when it passes, within Telegram's 48 hours for deleting; a new
+answer or warning takes every earlier one away, so the chat shows at most the
+one that holds now. A line the network kept is tried again on the next turn. The question about forgotten holders goes
+once nothing holds, someone typed, or no session is left; the "until what time?"
+prompt becomes the answer, or goes with its input box when the person leaves it.
+
+**At the laptop a question arrives silently.** It is sent anyway — one can step
+away mid-step, and then the message is already waiting in the chat — but while
+the person is sitting at that very terminal it does not buzz the phone
+(`disable_notification`): the question is on the screen as it is, and that is
+where it is answered.
+
+Presence is measured by the terminal of the process that asked the question: its
+`pid` already travels in the channel, and the controlling terminal is found from
+it. Not "the freshest terminal of all", as in the `bin/keepawake` detector — a
+forgotten neighbouring tab has nothing to do with this question. We look at
+`atime` rather than `mtime`, and that is not pedantry: a tty's `mtime` is moved
+by a program's **output**, so `ask` itself, having printed the prompt, would
+declare the person present — every question in a row would go out silent, those
+asked from the bot included. `atime` is moved only by a successful read from the
+terminal, that is by what was really typed, and idle turns of `read -t` do not
+touch it. The threshold is five minutes: reading a long question or thinking over
+an answer, a person stays silent for a minute or two without going anywhere. Any
+uncertainty is resolved in favour of sound: no `pid`, no terminal (a launch from
+the bot off WSL goes through `setsid`), `/proc` will not read — the message
+arrives as usual. A launch from the bot on WSL has a terminal, its tab, and is
+never taken for the person at it: the asker's environment carries
+`SCLAUDE_FROM_PHONE` (`from_phone`), since a new tab's `atime` is its first
+moment and would read as five minutes of presence.
+
+The question declares the answer's form itself — as `ask`'s third argument
+rather than by parsing the prompt: guessing from `[y/N]` would diverge from the
+code at the first edit to the text. `yn` and `yn:yes` give two buttons (the first
+being the one Enter gives in the terminal), `pick:N` gives a button per option
+and for a large N asks for a number as text, as in the terminal; with no form the
+answer arrives as an ordinary message. What was printed before the question
+travels with it: a "Publish?" without the list of commands `run_block` shows in
+the terminal would be agreement to who knows what.
+
+A step with no terminal is refused. It used to go into the background instead
+(`claude --bg`, the conversation continuing in the Claude app over Remote
+Control), and that was written for an entrance nobody uses: ssh through Termius
+gives a real tty, so does the terminal inside code-server, and nothing
+automated starts a step at all — `sclaude-watch` only polls GitHub and prints
+`sclaude <slug>` for a human to run, and the Telegram bot's buttons open
+`sclaude` in a tab of Windows Terminal on the laptop (below). So no terminal means `sclaude` was invoked by something that
+was never meant to invoke it: `ssh host sclaude <feature>` without `-t`, a
+systemd unit, a cron line, a pipe. Carrying on there is worse than stopping —
+the step runs where nobody is watching, `after_step` is never reached, and the
+next step and the friction review never happen, while the orchestrator returns
+as though it had done its work. It now says all of that and starts nothing.
+
+The two entrances do not get in each other's way. An open step session cannot be
+opened a second time — the check asks `claude agents --json` rather than looking
+for a process in `ps`: a session started without arguments does not show its UUID
+in the command line, and the old `pgrep` did not see it at all. The channel is
+also occupied by one orchestrator: whoever comes second gives way and asks the
+terminal (in a tab a press on the phone opened, nobody is there: the question
+goes unanswered), otherwise it would overwrite the first's question and that one would
+hang, waiting for an answer that would no longer go to it. A question that
+outlived its owner (killed with Ctrl-C, an ssh session dropped) is not shown by
+the bot — it checks the `pid` and removes it.
+
+Termius and code-server have not gone anywhere: a full-screen `claude` is real
+there, and for long stretches of work by hand that is still more convenient.
+
+---
+
+*Generated from [`docs/keepawake.md`](https://github.com/personalautomation/SClaude/blob/main/docs/keepawake.md); edit it there, then rebuild with `wiki/build.py`.*
