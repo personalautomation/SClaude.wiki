@@ -55,11 +55,23 @@ would cost more to fix later — the design the next parts build on, bugs the
 tests miss — and the session fixes what it agrees with. Ask for something
 while a part is built and the session decides where it goes: now, when it
 touches what is built; into a later part of the plan, when that part covers
-it. Nobody is asked whether a part works, and no demo is recorded for one —
-unless the project sets `partAccept` to `each` (`sclaude config`), and then
-each part ends on its demo and your Accept too. When every part is built,
-step 2 closes on the last part's branch as for any feature: the whole thing
-checked as one, the demo, your Accept.
+it. Nobody is asked whether a part works — unless the project sets
+`partAccept` to `each` (`sclaude config`), and then each part ends on its demo
+and your Accept too.
+
+You still see each part as soon as it is built. Between two parts, before the
+next one starts, sclaude records a demo of what the part just added — only
+that, on a desktop and a phone — and sends it to the feature's Telegram topic
+and prints its page in the terminal: `🎬 Part 1's demo is ready`. It asks
+nothing: watch it, and say what to change in the next part's session, which
+starts then — at the terminal or from the phone. That session changes what is
+already built and writes into the plan what a later part should. The next
+part waits for the recording, a few minutes; no demo is recorded after the
+last part, for a part that changed nothing a user sees, or with `demo: off`.
+
+When every part is built, step 2 closes on the last part's branch as for any
+feature: the whole thing checked as one, the demo — written from the parts'
+scenarios, not from scratch — and your Accept.
 
 Only then are the parts reviewed, one by one, in the order they were built:
 for each, its branch takes in the part before it as its review left it and
@@ -126,7 +138,15 @@ session records nothing and keeps the demo there is (`demo.py keep`), and
 sclaude says why. Nothing it records goes out while it works: the last delta
 and the last full recording it made are sent to the topic and the issue after
 it, once each — none when it ended by keeping the demo — and a try it fixed is
-sent nowhere. What it found wrong
+sent nowhere. While it works the terminal says what it is at, a bold line
+for each change, which goes to the feature's topic too — reading what
+changed, writing the script, recording the delta or the whole feature and
+which try, what the recording came to — under a status line that counts the
+scenarios as they play (`scenario 3 of 6 … step 4`) and the time against its
+forty minutes; `refresh.log` in the demo's folder keeps the same with what
+the session said. Wherever a demo plays in a feature's tree — step 2's
+`/sdemo` too — Claude Code's status line shows the scenario and the step
+(`🎬 delta 2/4 · step 5`). What it found wrong
 in the product while recording — a check that failed, a fault it had to go
 round — is printed in sclaude's terminal. At night (`/isleep`) a finding the
 session would leave as it is does not hold the step till morning. A minor one the
