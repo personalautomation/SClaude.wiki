@@ -27,7 +27,9 @@ rules put off before runs just before it, keeps no conversation and has no
 row of its own. In a feature built in parts the rows of the steps, the
 friction reviews, the syncs, the status updates, the retrospective and the
 demo refresh say the part their session worked on, or `the whole`. The local review's passes are read from
-`local-review-rounds.jsonl` beside the state, with the findings it posted and
+`review-rounds.jsonl` beside the state — the review's one journal, which
+also holds the workflow's runs in Actions (`source: github`, added by
+`github_runs` as the report is made, and left out here) — with the findings it posted and
 its times in the machine's own clock. A pass is started with a session id of
 its own, which the journal keeps; a pass journaled before that has a dash for
 its id. A pass in which no model ran — a head with nothing open to check — is

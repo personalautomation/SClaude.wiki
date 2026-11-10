@@ -107,8 +107,12 @@ criteria copied in as a plain list for QA, who ticks them in the issue, and the
 manuals updated in the same pull request.
 
 **Step 4, review.** The project's automatic review reads the pull request, and
-a session fixes what it found, one round at a time. The step closes when the
-review has nothing left open, the preview is deployed and its tests pass.
+a session fixes what it found, one round at a time. After every round —
+including the rounds a session takes up by itself — sclaude prints the review
+report in its terminal and sends it to the feature's topic: per round, what
+was found and how much of it sat on earlier fixes, and what the fix took and
+cost. The step closes when the review has nothing left open, the preview is
+deployed and its tests pass.
 Once the preview's tests pass, before the issue goes to QA, when the
 product's code changed since the last demo — the review may have changed what
 the feature does — a headless session records a delta of what changed for the
@@ -150,6 +154,22 @@ prompt cache is still warm; otherwise a fresh session takes it, which costs
 less than resending a cold context. Once you end the search, one
 question with three answers settles the rest: check the fixes, close the step,
 or leave it.
+
+When the review in Actions cannot run — the Claude subscription it runs
+under hit its usage limit, or the GitHub account has no Actions minutes left
+and the job never started — what happens is the project's `review` setting
+(`sclaude config`). Once a Claude limit has reset, sclaude reruns the job on
+GitHub itself, at the next look, and neither stops nor moves anything. Before
+that, with `github`, step 4 stops and says why, in the terminal and the
+feature's topic: come back after the reset, or change the setting. With `github-local` — GitHub preferred, this machine as the backup —
+that feature's review moves to this machine, as with `review: local`, labels
+its pull request `no-review`, and says so. It stays local to the feature's
+end. For a while after that — until Claude's limit resets (five hours when the
+log did not say when), or a day for the minutes — every other feature
+reaching step 3 or 4 on this machine is reviewed locally from the start;
+after that the next one tries GitHub again. Moved for Claude's limit alone,
+the feature's other Actions checks still count; moved for the minutes, none
+do.
 
 With the review on this machine, its status line shows two boxes while a pass
 runs, ticked until they apply: `[s]` makes the pass the last that looks for
