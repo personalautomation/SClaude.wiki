@@ -10,7 +10,9 @@ systemctl --user enable --now sclaude-proxy.socket   # install.sh does this
   with a page that waits for it.
 - `localhost:3000`, or the machine's Tailscale address — the list of features.
   From another device, choosing a feature makes the bare address serve it from
-  then on.
+  then on. Each kind of sclaude's own pages has its icon in the browser's tab:
+  🗂 the list, 🎬 a demo, 🗺 a process map, 📊 the DORA metrics, 👤 signing
+  in.
 - Under each feature and main, a line for each web tool of its own: its
   Supabase Studio and Inbucket while its database stack runs, Code Server
   opened on its tree (started on the way when it is down; from this machine
