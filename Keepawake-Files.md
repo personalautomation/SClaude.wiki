@@ -9,6 +9,8 @@
 | `keepawake/holding.py` | the awake screen: extending and releasing the hold |
 | `keepawake/status_report.py` | the status screen: what holds the machine and why |
 | `keepawake/sleep_warning.py` | the warning before sleep, forgotten hard holders, the phone after a boot |
+| `keepawake/processes.py` | a process sclaude runs as a widget in its feature's topic: its lines go into it, one message when it ends |
+| `keepawake/widgets.py`, `keepawake/widget_html/` | HTML widgets (Bot API 10.4): the templates, their state within Telegram's 1024 bytes, the switch between them and plain messages |
 | `keepawake/asks.py` | sclaude's questions on the phone and what becomes of their messages |
 | `keepawake/topics.py` | a topic per feature: its record, naming it, deleting it with the feature |
 | `keepawake/card_view.py` | the feature's card in its topic |

@@ -4,10 +4,11 @@ as for the bot: the chat's own setting changes at once, the bot's only when a
 chat is reopened) opens a Mini App served by the gate. The chat keeps the
 bot's questions as buttons that become their answers, and a line, marked 📱,
 of everything started from the app — in the feature's topic when it was about
-a feature. What only showed something leaves nothing. Without phone access the
-app cannot open, so the chat's `/menu` keeps what must work without it: the
-hold and turning access on; the command list (`setMyCommands`) follows the same
-split.
+a feature. What only showed something leaves nothing. With widgets on, the
+chat's `/menu` gives the whole menu as a widget (above), phone access on or
+off; with widgets off it gives the way to the app, or, without phone access,
+what must work without it: the hold and turning access on. The command list
+(`setMyCommands`) follows phone access.
 
 **The page has no screens of its own** (`keepawake/webmenu.py`). A press is
 handed to the chat's own `Handler.callback` as though it came from a menu
