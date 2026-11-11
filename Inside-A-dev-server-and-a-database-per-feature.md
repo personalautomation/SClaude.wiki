@@ -87,8 +87,10 @@ and recorded in the state as `db.project_id`), its own block of ten ports from 5
 project needs. For a typical web app that is a handful of containers and a
 few hundred MB, up in under a minute the first time. It is filled once: with a copy of the main local
 database's data when the project sets `copyFromMain` and the main stack is up —
-the same people with the same ids, so the objects they own in the bucket are
-already there — and with the project's seed otherwise.
+the same rows under the same ids, so whatever the project keeps outside the
+database under those ids is already there — and with the project's seed
+otherwise (a reset of it goes through `sclaude dev --rebuild-db`, which fills it
+again the same way).
 
 The copy goes into main's schema, not the feature's. A migration that inserts
 reference rows with generated ids gives them different ids in every stack, so
@@ -117,12 +119,16 @@ feature's and main's after a sync, are applied on every start.
 
 `.sclaude/local/feature/db.env` points the feature at it, and every process sclaude starts
 there sources it — the dev server, the local regression, the claude session.
-It carries `SUPABASE_WORKDIR`, so a bare `npx supabase db reset` typed in the
-session rebuilds this feature's database and no other; a hook refuses
+It carries `SUPABASE_WORKDIR`, so the database CLI typed in the session
+reaches this feature's database and no other. A plain `db reset` of it is
+refused (`supabase-own-reset`): it would empty the database for good, since
+the fill runs once, and the refusal sends the session to `sclaude dev
+--rebuild-db`, the same reset followed by the same fill. A hook refuses
 `--workdir` pointing anywhere else — in a call, or a heredoc a shell may run,
 not in one that `cat` or `tee` only writes to a file. The project decides the rest in
 `.sclaude/config.json` under `database.local` (see `sclaude/config.example.json`), and
-its own dotenv loading must let an exported value win over `.env.local`.
+its own dotenv loading must let an exported value win over its environment
+link (`envLink`, `.env.local` unless named).
 
 **Nothing runs that nobody uses.** `sclaude-proxy` starts a stopped feature on
 the first request for it — a page says it is starting and reloads until the
@@ -139,8 +145,9 @@ regression brings the feature up itself before its parts run.
 The stack is removed with its data when the feature is merged or abandoned,
 after the project's `teardown` — for example, deleting from object storage
 what the feature's people uploaded and the main database does not reference; it is told
-which people were copied and when, since their objects are partly the main
-database's.
+when the stack was filled (`SCLAUDE_DB_FILLED`), and asks the main database
+itself which of the stack's rows are its own — sclaude knows nothing of what a
+row is.
 The main repository keeps its own stack, and a feature on the shared cloud
 project has none. With Docker down sclaude starts it — Docker Desktop from WSL,
 or `docker.service` where sudo needs no password — and waits up to

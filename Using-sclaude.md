@@ -10,7 +10,7 @@ sclaude status          # every feature and its step
 sclaude actions [name]  # everything you can do with one feature, in one list
 sclaude doctor          # what this machine lacks, and how to fix it
 sclaude config          # the product's settings, each one explained; set <key> <value>
-sclaude dev [name]      # start a feature's dev server; --stop to stop it
+sclaude dev [name]      # start a feature's dev server; --stop to stop it, --rebuild-db to build and fill its database again
 sclaude sync <name>     # merge the latest main into a feature's branch
 sclaude news <name>     # what has happened on the pull request
 sclaude preview <name>  # deploy the branch to a preview

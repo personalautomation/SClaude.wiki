@@ -45,14 +45,16 @@ epilogue and the clean-up, as after a "no". No answer at all is not a "no":
 nothing is closed or cleaned up, the issue hears of the merge, the feature
 stays on the question (`prod_pass.shipping`), and the next run asks it again.
 On a
-"yes" sclaude runs it itself: `vercel --prod` from the main repository, and if
+"yes" sclaude runs it itself: the product's production deploy (`deploy.prod`,
+`vercel --prod` where the product is on Vercel; with neither, production is
+never offered, as with `off`) from the main repository, and if
 the branch added migrations, the project's promote command first — whether one
 is needed sclaude determines by whether the branch touches the migrations
 directory. The chain breaks off at the first error, so that a promote that did
 not go through does not drag a deploy along with it. The production regression
 follows, and a red one rolls production back (see "Production rollback").
 A ship that fails is looked into at once, time being dear there: production
-keeps the release it had — `vercel --prod` switches it whole — but when the
+keeps the release it had — a deploy switches it whole — but when the
 promote began, the old code may stand on the new migrations, so production's
 suite runs against it first. Then a fixing session opens, told which command
 failed and, when it is red, what production's suite says. A fix in the code

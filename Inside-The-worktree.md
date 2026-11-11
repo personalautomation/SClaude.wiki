@@ -8,19 +8,24 @@ hard links (`cp -al`): Turbopack refuses to work with a symlink that leads
 outside the project, and `next dev` dies at start-up. Links to the same inodes do
 not duplicate the data — some ten seconds and almost no space. The directory is
 correct while the branch has not touched the dependencies; the script notices a
-`package-lock.json` that differs from the main repository's and offers an
-`npm install`. A finished install leaves the hash of the lockfile it installed in
-`node_modules/.sclaude-lock` (`check_deps` in `worktree.sh`), and a tree whose
+lockfile that differs from the main repository's and offers the product's
+install. The folder, the lockfile and the two installs are the product's
+(`deps` in its config: `node_modules`, `package-lock.json`, `npm install` and
+`npm ci` when it names none). A finished install leaves the hash of the lockfile it installed in
+`<dir>/.sclaude-lock` (`check_deps` in `worktree.sh`), and a tree whose
 lockfile still has that hash is not asked again — the main checkout lagging behind
 origin is enough to make the two differ.
 
 The main checkout is the source of those links, so it is brought up to date first
 (`refresh_main` in `worktree.sh`, called before the worktree is added): on `main`
 it is fast-forwarded to `origin/main` (never over an edit, never with a stash),
-and a lockfile that moved since its last install gets `npm ci` there — `ci`,
-which removes `node_modules` first, so the files other trees link stay as they
-were — unless a Node process works in the checkout. Both run under a lock that
-linking a tree from that `node_modules` takes too. A lockfile comparison alone could not see a main
+and a lockfile that moved since its last install gets the clean install there
+(`deps.ci`, `npm ci` by default, which removes the folder first, so the files
+other trees link stay as they were) — unasked for npm's folder unless a Node
+process works in the checkout. Another tool's folder cannot be told in use, so
+its reinstall is asked about, after the lock is let go; a yes takes the lock
+again and installs unless another start already did. Both run under a lock that
+linking a tree from that folder takes too. A lockfile comparison alone could not see a main
 checkout whose lockfile had moved without an install: the tree's lockfile and
 the main one agreed, and every new feature started on the old packages.
 

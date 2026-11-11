@@ -6,7 +6,7 @@ merge before them would be offering to merge something nobody has checked. QA
 comes next and before the merge, because a verdict given after the merge can no
 longer hold anything back. The merge is the human's step, so it is offered
 rather than taken, and only once QA has passed the issue and GitHub says the way
-is clear. Production follows the merge because `vercel --prod` ships what is in
+is clear. Production follows the merge because its deploy ships what is in
 main.
 
 Step 4 used to close only on a merged pull request, and that ran this order
