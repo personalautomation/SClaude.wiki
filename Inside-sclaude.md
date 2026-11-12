@@ -21,6 +21,7 @@ way it does.
 - [A dev server and a database per feature](Inside-A-dev-server-and-a-database-per-feature)
 - [Branches](Inside-Branches)
 - [A feature built in parts](Inside-A-feature-built-in-parts)
+- [Review blocks](Inside-Review-blocks)
 - [Preview and production](Inside-Preview-and-production)
 - [Step 5: the sync with main](Inside-Step-5-the-sync-with-main)
 - [Production rollback](Inside-Production-rollback)
