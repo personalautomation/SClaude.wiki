@@ -126,8 +126,10 @@ after the last a pass reads the seams between them — what changed in a block
 after it was read, the behaviours together. Meanwhile the review runs on this
 machine whatever the `review` setting; under a GitHub setting the project's
 CI there still counts. The menu says `4/7 review · block 2/5`.
-`reviewBlocks` in the project's config sets the two sizes (`from`, 5000, and
-`size`, 3000 lines a block).
+A block whose files change by more than a block's size after it was read
+(a rework, a large fix) is read whole again before it closes — unless you
+ended the search, when you are told it was not. `reviewBlocks` in the project's
+config sets the two sizes (`from`, 5000, and `size`, 3000 lines a block).
 Once the preview's tests pass, before the issue goes to QA, when the
 product's code changed since the last demo — the review may have changed what
 the feature does — a headless session records a delta of what changed for the
@@ -214,7 +216,7 @@ takes its box back. `[g]` has three values, in turn on each press: `auto`
 (the default — the project's `sleep_mode` decides: by default, an /isleep night
 over every session, not an `/isleep here` one —
 and the box shows `auto ☑ (night)` or `auto ☐`), `on` (☑) and `off` (☐); on
-and off are yours and stay for the whole review, step 4 reopened included. `[n n]` (forward, now — the letter of the session keys below) stops the pass at once. A pass that did not run
+and off are yours and stay for the whole review, step 4 reopened included. `[n n]` (forward, now — the letter of the session keys below) stops the pass at once and ends the search for new findings, as `[s]` would after it: what is open goes to the fix session, and its fixes are checked only if you say so. A pass that did not run
 asks whether to go on with the head unreviewed, and `n` reviews it again
 rather than leaving sclaude. While a review session works in its own tab, the
 terminal sclaude waits in shows the same two boxes and takes `[s]` and `[g]`

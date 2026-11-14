@@ -26,7 +26,7 @@ parts as blocks — each file owned by the part whose range changed most of it,
 each criterion by its tag — and, for a feature not built in parts, to a single
 read. Fewer than two blocks is a single read. The cut is
 `review-blocks.json`; the state keeps `blocks.total` (the blocks and the
-seams), `blocks.current` and `blocks.base`. The person is told the blocks in
+seams) and `blocks.current`. The person is told the blocks in
 the topic and the terminal, and the review does not wait for them. The pull
 request takes the `no-review` label (`blocks.label_before` keeps whether
 GitHub said it carried one already: the seams leave on only a label that
@@ -38,8 +38,7 @@ to a block — and, under `github` or under `github-local` with no move here
 (a move for Actions minutes or a runner keeps its own rule), `in_blocks` and
 `project_review_in_blocks` keep the project's CI in the verdict, as for a
 review moved here for Claude's limit. `blocks.pr` names the first pull request
-seen since the node was emptied, decided or not: it owns the cut and the base
-the join left, and another one — after a merged one was reopened — empties
+seen since the node was emptied, decided or not: it owns the cut, and another one — after a merged one was reopened — empties
 the node, the cut on disk with it, and is decided afresh.
 
 **A block's first read** (`local_review_run`, `blocks_scope`): its criteria
@@ -54,9 +53,23 @@ block read now. The journal tags every run with `block` and `read`
 head. **Its rounds** read the new commits across the whole pull request, with
 the closed blocks' files they touched and the criteria each answers for
 (`blocks_touched`): a fix made for one block may break another's rule, and
-the diff alone does not say which.
+the diff alone does not say which. A block whose own files, with those no
+block owns, changed by `reviewBlocks.size` lines or more since its last whole
+read (`whole` in `local_review.py` names that head, `stale` in
+`review_blocks.py` counts, generated files left out) — a rework at the
+person's word, a large fix — is read whole again on the next pass, so that no
+line of it is left to a diff too long to read well.
 
-**Closing a block** (`blocks_next`, from `after_step`): a review step that
+**Closing a block** (`blocks_next`, from `after_step`): a block changed past
+`reviewBlocks.size` lines since its last whole read (`blocks_stale`, the
+branch's own commits only, merges left out) is not closed before it is read
+whole: its next pass reads it whole (`local_review_run`, past the cache of a
+head already read as a diff), and the gate runs a pass before every close
+of a review read here; `local_review_done` answers "not done" meanwhile, so
+that pass is reported like any. With the search ended the pass only checks
+the fixes, and a block closing still stale — the search ended, or the head
+let go unreviewed — says in the terminal and the topic that its change was
+not read whole. A review step that
 closed with nothing open closes the block instead while it is not the last —
 the head kept in the cut's `closed`, step 4's record begun again with its
 conversations kept and the old one under `blocks.<k>`, so the block's rounds,
