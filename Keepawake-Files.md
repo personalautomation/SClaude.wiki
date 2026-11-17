@@ -1,6 +1,13 @@
 | File | What is in it |
 | --- | --- |
 | `bin/keepawake` | the holder detector, `status`, manual extension |
+| `keepawake/hold_loop.py` | the holding side's loop on Linux and macOS: the state read every 30 seconds, the lock taken and dropped, the log lines `status` greps |
+| `bin/keepawake-linux` | the holding side on plain Linux: a `systemd-inhibit` lock |
+| `bin/keepawake-macos` | the holding side on macOS: an IOKit power assertion, and the lid through `pmset` where the sudoers rule allows it |
+| `launchd/keepawake.plist`, `launchd/keepawake.hold.plist` | macOS's agents: the minute's count and the holding side |
+| `launchd/keepawake.telegram.plist` | macOS's agent for the bot, written once the token and the chat id are there |
+| `launchd/keepawake.code-server.plist` | macOS's agent for code-server, loaded and started only by the bot |
+| `keepawake/units.py` | what a button runs for a service: `systemctl --user` on Linux, `launchctl` for the same service's agent on macOS |
 | `keepawake/state.py` | the state under `flock`, atomic writes, the "should we hold" decision |
 | `keepawake/telegramd.py` | the bot's process: the environment, the loop, the periodic checks; when its own code or sclaude's library changes and the new code imports, it runs itself again in place (the sclaude runs it started live on) |
 | `keepawake/botapi.py` | Telegram's Bot API client with its retries, and the bot's profile |
@@ -23,7 +30,7 @@
 | `keepawake/i18n.py` | the bot's strings in Russian and English |
 | `keepawake/docs.py` | the docs the bot prints on a button |
 | `bin/code-server-start` | opens the repository chosen in the bot |
-| `bin/code-server-proxy` | the localhost forward, address from code-server's config |
+| `bin/code-server-proxy` | the localhost forward on Linux and WSL, address from code-server's config |
 | `windows/KeepAwake.ps1` | `SetThreadExecutionState` and the polling loop on the Windows side |
 | `windows/KeepAwake.vbs` | a hidden manual start, should it be needed |
 | `bin/keepawake-windows` | starts and stops the Windows side from WSL |

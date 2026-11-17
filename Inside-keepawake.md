@@ -7,6 +7,7 @@ how it decides, and the traps it was built around.
 - [Who holds the machine awake](Keepawake-Who-holds-the-machine-awake)
 - [Files](Keepawake-Files)
 - [Between WSL and Windows](Keepawake-Between-WSL-and-Windows)
+- [On a Mac](Keepawake-On-a-Mac)
 - [Driving sclaude from the bot](Keepawake-Driving-sclaude-from-the-bot)
 - [The menu as an app in Telegram](Keepawake-The-menu-as-an-app-in-Telegram)
 - [Two Windows traps](Keepawake-Two-Windows-traps)
