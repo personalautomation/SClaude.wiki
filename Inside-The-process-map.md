@@ -192,10 +192,27 @@ ordered so that each next one shares the most rounds with the last; the
 heights are scaled to fit the panel, which can also cover the whole page.
 Behind the rows' names one pale icicle sums every file: the development's
 lines on top, then the lines each round touched (a fix's larger side), on a
-square-root scale, each row split by its threads' outcomes, saturated and
-hatched as the places are. A thread's
-outcome is read from review-reversals, review-yours (the night's mark),
-`decline_of` and GitHub's resolved flag, in that order; its round is the
+square-root scale, each row split by its threads' outcomes. A hunk whose
+added lines are mostly from a commit the person asked for (`asked_lines`: a
+`feat` subject or a `Requirement:` trailer, by a blame of the round's range)
+is `asked`, drawn as the development's; a place's lightness is how many
+earlier rounds' other hunks overlap its own (its `depth`, 3 and more alike),
+its fill split by the share of `asked` lines; solid when a line of code in
+an ordinary file changed, hollow otherwise; a pattern for each kind of file
+it touched (`kindOf`, by path) and for comments alone in the code. A thread
+left as it is gets no `fixedIn`: the commits its reply names are reasons.
+A place hangs from the nearest round above that changed its code, bridged
+through the rounds between; a kid in its parent's file takes the part of
+the parent's bottom above its own code, so a narrow fix under a wide one
+starts narrow; a place with no parent starts at its own width, a point
+only in a file that did not exist yet. Each block carries `lines` and
+`generated` (its files' changed lines now, as `outgrown` counts them) and
+the map `blockSize` (`reviewBlocks.size`). A thread's
+outcome is read from review-reversals (a reversal for good, however its
+thread was resolved later — whether it was applied cannot be told; the
+commits its replies name are reasons, never its fix), review-yours (the night's mark), `decline_of` and
+GitHub's resolved flag, in that order; a file's change counts as read
+(`diff`) only where a diff of it was shown; its round is the
 one whose head its first comment was posted on. The person's hands are the
 AskUserQuestion calls answered in the tree's transcripts (the wait, the
 option marked "(Recommended)", a `discussion_r` link in the question), the
@@ -204,7 +221,12 @@ round's cost is the report's (`review_report.py`): its passes by their
 sessions, stopped ones too, and each fix launch on the last round begun
 before it (`fixes_per_round`). A pass stopped or not taken (`spent`) on a
 head of its own is a round, `stopped`, as the report counts it, reading
-nothing (`seen` empty); the state says the block read now (`blockNow`) and
+nothing (`seen` empty); `how` says per file how far a round read it —
+`whole` (a Read of all of it), `diff` (its change shown: all of it in a
+`read: first` pass, the last fixes' in a delta) or `part` — and the page
+draws a strip at the row's foot where it read and posted nothing; the
+outcome `reversal` stays, since `review_context_log` marks what it counted
+with a `#` line rather than emptying the file; the state says the block read now (`blockNow`) and
 whether step 4 is over (`closed`), when the last round closes too. Comment lines are told
 by how they start, and a file of prose is all comment — nothing knows a
 product's language.

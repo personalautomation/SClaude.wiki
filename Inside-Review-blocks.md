@@ -18,7 +18,12 @@ cut's JSON (`take` reads it from around a fence): each block a group of the
 plan's criteria with the files that carry them — by behaviour, not by layer,
 since a rule's bugs are where the database, the server and the screen meet;
 tests with their code; manuals last; `rules` for criteria every behaviour
-follows (permissions, errors, notifications). `validate` checks every changed
+follows (permissions, errors, notifications); the foundation — the data
+model and its rules, the shared files, the files that build the `rules`, the
+most important behaviour — leaning into the first blocks, with the behaviour
+that rests most directly on it rather than as a block of one layer; a
+leaning, not a law, since a fix there reaches every block and the later ones then read on
+code already reviewed. `validate` checks every changed
 file in exactly one block, every criterion in one block or rule, no block
 past `reviewBlocks.size` changed lines (3000) unless it is one file; a second
 try is told what the first got wrong. Two refusals fall back to `draft`, the
@@ -59,6 +64,36 @@ read (`whole` in `local_review.py` names that head, `stale` in
 `review_blocks.py` counts, generated files left out) — a rework at the
 person's word, a large fix — is read whole again on the next pass, so that no
 line of it is left to a diff too long to read well.
+
+**A block outgrows its cut**: its fixes add files, which its whole read takes,
+or a rework adds code, until a pass cannot read it whole in earnest. Before a
+whole read — a block's first, or a stale block's again, not a capped first
+read followed up on its head — a block past `reviewBlocks.size` changed lines,
+with the files no block owns, and more than one file (`outgrown`) is split
+(`blocks_split`, from `local_review_run`): a session like the cut's, given the
+block alone (`brief`: its criteria, its files now, its contracts), answers
+with its parts in the cut's shape, and `split` checks them — every file and
+criterion of the block in exactly one part, two parts or more, none past the
+size but a single file — a second try told the faults, and failing that the
+block is read as it is, and — once an answer was judged and did not hold —
+not split again on that head (`tried`: a pass retried by itself would pay
+for the sessions each time); a session that failed, or a crash of the check
+(said as such, its trace in the log), judged nothing and marks nothing — a
+passing failure does not leave the block unsplit for the head, at the price
+of a retry paying again. A part may not own only files no longer changed. Its files the pull request no longer changes are offered too, each
+to go with its behaviour. The prompt names a block by its id; the menu, the
+close question and the topic by its place of the total, with its id before
+it once a split moved the places (`blocks_label`: "2/5", "3 (4/5)"). The parts take its place, `blocks.total` grows, and
+the read goes to the first part. A block keeps its `id` for good (its place
+until a split first moved the places), and the journal and the history name
+it by that, so old rounds stay the old block's: the parts of `1` are `1a`,
+`1b`, of `1a` `1a1`, `1a2`, and the blocks after keep theirs. The cut as it
+stood is kept in `earlier`, which the review's map plays: played back, the
+columns are grouped by the cut of that moment, and a dashed line across the
+map at the first round after a split names the block and its parts; a click
+on it opens a card of what happened — when, the block as it was, and each
+part with its files and criteria (`earlier` keeps the criteria too). A split costs what a cut does,
+under a dollar; the whole read it comes before was to be paid anyway.
 
 **Closing a block** (`blocks_next`, from `after_step`): a block changed past
 `reviewBlocks.size` lines since its last whole read (`blocks_stale`, the
