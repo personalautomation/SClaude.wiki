@@ -126,9 +126,10 @@ conversation still going at most once a minute.
 
 **The review's map** (`sclaude/lib/review/review_map.py`, drawn by
 `process_review.js` under a review step, served at `/__sclaude/flow/review`)
-logs nothing of its own: the rounds are the journal's passes on the pull
-request (a head read again is one round, unless the review block changed;
-a stopped pass on a head of its own one too),
+logs nothing of its own: the rounds are the review report's rows
+(`journal_runs`, the one grouping of the journal's passes on the pull
+request, in order of time; a round on a head the tree no longer has is not
+drawn and keeps its number),
 the fixes the hunks of `git diff` from one round's head to the next one's
 (the last to the tree's HEAD) in the files the branch's own commits changed
 — a merge of main between rounds is no fix —, placed by their line in the
