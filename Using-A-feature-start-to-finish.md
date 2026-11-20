@@ -161,7 +161,9 @@ in the product while recording — a check that failed, a fault it had to go
 round — is printed in sclaude's terminal. At night (`/isleep`) a finding the
 session would leave as it is does not hold the step till morning. A minor one the
 review posted, with no reply under it yet — nothing at risk for users, data or security, nothing promised changed, no check
-weakened — the session resolves itself, with a reply saying it was resolved at
+weakened, nothing left to mislead whoever maintains the code, and within those
+limits grammar in a comment, a duplicate or an unlikely case with small
+consequences — the session resolves itself, with a reply saying it was resolved at
 night without you, and lists it in its report; unresolve it on GitHub to make it
 open work again. Any other waits for you, and in the morning sclaude offers a
 session that asks you about each such thread and, on your yes, replies and
@@ -286,7 +288,7 @@ began, whatever their kind:
 | fix after a regression | as step 2 for the local tests, as step 4 for the preview's and production's | `auto` | Makes red tests green; after a rollback it is told what failed on production | a row per session, with how it ended |
 | 5. sync | sonnet / medium | `auto` | Only on a conflict with main: the merge of main into the branch, its conflicts resolved, checked and pushed | a row per session |
 | 6. epilogue | sonnet / medium | `auto` | The outcome as one comment per issue, on the feature's issue and every parent; changes nothing in the repository | a row |
-| 7. retro | opus / medium | `plan` | What you missed, how to work better, what sclaude could do better. What it fixes goes on the feature's branch and sends the feature back to step 3 | a row |
+| 7. retro | opus / medium | `plan` | What you missed, how to work better, what sclaude could do better. What it fixes goes on the feature's branch and sends the feature back to step 3, those commits moved onto main when the merged pull request was squashed | a row |
 | friction review | opus / medium | `plan` | After each step and fix session: reads what the safety rules refused, and loosens a rule that was in the way | a row of its own, and what it came to in the Friction column of the session it read |
 | demo refresh | as step 2, `claude -p` | the demo's files only | With `demo: on`, when the code moved past the feature's demo: records it again before QA and at the epilogue | a row per session |
 | local review pass | opus, `claude -p` | read-only | With the project's review set to `local`: finds problems in the pull request before step 4's session | a row per pass the journal recorded, with the findings it posted; the findings land on the pull request, the report in the feature's Telegram topic |

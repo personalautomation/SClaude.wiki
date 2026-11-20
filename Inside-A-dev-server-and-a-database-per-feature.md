@@ -153,7 +153,17 @@ after the project's `teardown` — for example, deleting from object storage
 what the feature's people uploaded and the main database does not reference; it is told
 when the stack was filled (`SCLAUDE_DB_FILLED`), and asks the main database
 itself which of the stack's rows are its own — sclaude knows nothing of what a
-row is.
+row is. What a teardown cannot tell is the feature's own — anything older than
+the stack's last fill — is left for the project's `sweep`, which sclaude runs
+in the main checkout when it starts with no feature in progress, and when
+`sclaude done` has just removed the last one: the main
+database is then the only one left, so what it does not use is nobody's. A
+removal that could not take a feature's stack away (Docker down, a stop that
+failed) writes its project_id down in `.sclaude/local/stacks-left`, and the
+sweep holds off while a line is there, naming it, until the person removes
+the stack and the line. It runs five minutes at most. Its last line is shown,
+everything goes to `.sclaude/local/sweep.log`, and one that refuses leaves
+things as they were.
 The main repository keeps its own stack, and a feature on the shared cloud
 project has none. With Docker down sclaude starts it — Docker Desktop from WSL,
 or `docker.service` where sudo needs no password — and waits up to

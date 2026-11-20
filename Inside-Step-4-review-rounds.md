@@ -37,6 +37,18 @@ a session that pushes first moves the head, and the rest of that range is
 not read again), and the gate asks the person, or under `[g]` tries again
 by itself.
 
+**A pass over the commits since the last review reads every file they
+changed.** It picks what it opens, and a fix's change to a file it passed
+over would be read by no pass after it: the blocks after this one read
+their own files. Once it answers, `local_review.py unread` lists the files
+the branch's own commits changed in its range, still there at the head,
+that none of its passes' conversations opened — read from their
+transcripts, as the review map tells a file read (`seen_files`). When there
+are any, the run is marked `more` (`owed`), as a capped one is, and one
+short pass reads those files' changes alone, once per head; a run that
+never gets to it reads the range again. A pass whose transcript is not on
+this machine claims nothing.
+
 **A review that cannot run on GitHub stops, or moves here.** When the gate
 reads a red Claude review job, `pr_context.py --fallback` (`review_fallback`)
 asks why: Claude's limit (a 429 with the reset it names, claude's own words
