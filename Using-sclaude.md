@@ -15,13 +15,21 @@ sclaude sync <name>     # merge the latest main into a feature's branch
 sclaude news <name>     # what has happened on the pull request
 sclaude preview <name>  # deploy the branch to a preview
 sclaude rollback <name> # put production back to the release before this feature
+sclaude regression <name>       # run the checks steps 2 and 4 close on, by hand
 sclaude regression <name> prod  # run the production tests again; green (or no production tests) lifts a hold
+sclaude issue <name>    # open a GitHub issue for a feature that has none
+sclaude checks [pr]     # after a push, wait until the review check has appeared and every check finished
 sclaude replan <name>   # take a feature back to step 1 and plan it again
 sclaude parts <name> stop  # a feature built in parts ships with the parts built so far
 sclaude return <name> [reason]  # send a finished feature back to step 4
 sclaude reset <name>    # start the current step over, forgetting its conversation
 sclaude done <name>     # clean up after the merge: worktree and branches
 sclaude drop <name>     # abandon a feature and remove its traces, here and on GitHub
+sclaude epilogue [name] # write the status into the issue when the epilogue broke off; no name lists what waits
+sclaude friction <name> # review what got in a step's way and fix sclaude (offered after each step)
+sclaude deferred        # the monthly review of the friction put off (offered by itself)
+sclaude review-report <name>  # the review's rounds, findings fixed or declined, cost and trend
+sclaude review-stats    # what review sessions cost in context, to tune when a round gets a fresh session
 sclaude propose         # send your commits to sclaude as a pull request
 sclaude workshop        # a session that changes sclaude with you, in a worktree of its own
 sclaude update          # take sclaude's latest main (updates on notify or off)
@@ -33,7 +41,7 @@ sclaude core-ready      # run by a session: its change there is reviewed; publis
 The tab sclaude runs in is named for the feature it is on, as its Telegram
 topic is: `<slug> · <repo>`.
 
-`sclaude --help` has the rest. In the menu, tick "show actions after choosing" to
+`sclaude --help` prints the same list. In the menu, tick "show actions after choosing" to
 get every action for a feature in one list instead of remembering commands.
 
 Before the menu, sclaude lists the branches in progress and offers to delete
