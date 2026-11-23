@@ -22,6 +22,17 @@ The same holds at the end of a step's session, which may have run for hours:
 if `bin/sclaude` or a module changed on disk meanwhile, the process hands what
 follows claude's exit to the current sclaude (`code_reload`), so an `/exit`
 is handled by the new code. `SCLAUDE_NO_RELOAD=1` turns that off.
+After the update the start says, in a line it goes past, when a branch of the
+checkout holds work found nowhere else (`instruments_local_note`,
+`local_branches.py`): not on any remote, not checked out in a worktree, and
+with few of the lines it adds among those `origin/main` added to the same files
+since the two parted — a squash leaves none of a branch's commits on main, so
+the lines, not the commits, tell a squashed branch from a lost one; a branch
+with no line to judge by (only deletions, binary files or short lines) counts
+as lost; one whose tree is its base's cannot be judged by lines (main taken in
+after its squash, or work reverted) and is named at the start too, while
+doctor asks to read it rather than offering to delete it. `sclaude doctor` lists every
+such branch, a squashed one with the command that deletes it.
 `MAINTAINERS` names who may commit the orchestrator straight to `main`. The
 update leaves everybody on `main`; a branch of one's own, `dev/<name>` (the
 name comes from `developer.sh`), is for proposing a change to sclaude, and a

@@ -51,8 +51,16 @@ never offered, as with `off`) from the main repository, and if
 the branch added migrations, the project's promote command first — whether one
 is needed sclaude determines by whether the branch touches the migrations
 directory. The chain breaks off at the first error, so that a promote that did
-not go through does not drag a deploy along with it. The production regression
-follows, and a red one rolls production back (see "Production rollback").
+not go through does not drag a deploy along with it. Each command but a `cd`
+is shown short — its first lines, every line that says something failed, and
+its last — and written whole to `.sclaude/local/feature/logs/ship/`, whose path
+the screen names (`block_quiet.py`): a pull's diffstat and a push hook's checks
+once filled the screen around the one line that mattered. With a terminal
+here the command runs on a terminal of its own, which the keys typed reach, so
+one that asks only on a terminal still asks; with none it is piped, as before,
+and reads the input sclaude was given. A line it leaves without its newline,
+a question, is shown at once. The production
+regression follows, and a red one rolls production back (see "Production rollback").
 A ship that fails is looked into at once, time being dear there: production
 keeps the release it had — a deploy switches it whole — but when the
 promote began, the old code may stand on the new migrations, so production's

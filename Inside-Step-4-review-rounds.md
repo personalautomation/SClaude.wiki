@@ -367,8 +367,13 @@ sclaude prints it before a review session opens on findings, and whenever
 `sclaude checks` returns on a review run in the session's tab: it writes
 `review-checked` (its exit code, the head, the time), and the review's
 status line in sclaude's tab (`review_pane_keys`) prints the report by it
-and sends it to the topic. A session that took up its next rounds itself
-once left the terminal without a table for three rounds.
+when a round finished since the last table — the session's own commits
+and resolved threads are not one, and printed the same rows again with the
+fix still under way. A session that took up its next rounds itself once left
+the terminal without a table for three rounds. The topic hears a round's
+numbers once, as its fix session closes: the table printed after a pass that
+left findings stays in the terminal, since the session's start says them
+there already.
 
 **What a round cost is in two parts.** `find cost` is the review run's own
 cost: each pass on this machine is a headless session sclaude names, and

@@ -37,7 +37,9 @@ decided in: step 2 and step 4 both add it to the `User request` comment
 (`### Added during development`, `### Added during review`) and note it in the
 plan. A criterion that has to change is the person's decision: the session
 proposes the wording, and on their yes rewords it in the plan, under the same
-identifier. Once a review decision changed a criterion and only the code knew:
+identifier. Step 2 asks it in the question that settles the change and, on the
+yes, rewrites that line in the issue's criteria comment itself — the person is
+there, so nothing waits for a later question. Once a review decision changed a criterion and only the code knew:
 the automatic QA ticked the old wording. Then the change was noted in the plan
 and left to the person to carry into the issue, and nobody did, with the same
 result. So as the review closes, before QA, sclaude adds a criterion new in the

@@ -20,6 +20,7 @@
 | `keepawake/widgets.py`, `keepawake/widget_html/` | HTML widgets (Bot API 10.4): the templates, their state within Telegram's 1024 bytes, the switch between them and plain messages |
 | `keepawake/asks.py` | sclaude's questions on the phone and what becomes of their messages |
 | `keepawake/topics.py` | a topic per feature: its record, naming it, deleting it with the feature |
+| `keepawake/tg_journal.py` | the journal of a feature's topic: what the bot and `sclaude-notify` sent, edited and deleted there, and what the person typed, pressed and tapped, one JSON line each in the feature's tree |
 | `keepawake/card_view.py` | the feature's card in its topic |
 | `keepawake/sessions.py` | the steps' sessions: which claude runs where, the list of features |
 | `keepawake/repos.py` | the repositories the bot knows and their features |

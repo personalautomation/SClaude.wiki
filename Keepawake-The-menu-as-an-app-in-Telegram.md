@@ -96,7 +96,11 @@ actions, in the chat or on the page.
 **Cards follow their session.** A topic's card is a message drawn once, so the
 loop looks once a minute (`check_card_states`) at each card's session and
 redraws the card when its state changed from the one it shows (`card_state` in
-the record, written wherever a card is drawn). One `claude agents` answer serves
+the record, written wherever a card is drawn), or where the feature stands did
+(`card_place`, `feature_place`: the step, and past the steps the session after
+them whose run is open). Past the steps the session is that open run's
+(`after_open`), not the first conversation live in the worktree: the
+epilogue's stays open beside the retrospective's. One `claude agents` answer serves
 the whole pass; when Claude Code does not answer, nothing is redrawn. The
 minutes left of the session's prompt cache (`cache_left`, the status line's
 reckoning) are on the page only, drawn at each press.

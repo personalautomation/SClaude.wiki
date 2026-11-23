@@ -81,7 +81,11 @@ sclaude also says where the review stands: `review_report` in `review_gate.sh` h
 `review_report.py` write the numbers of the last finished review round to the file
 `SCLAUDE_REPORT_BRIEF` names, and `ask_notice` (`sclaude/lib/core/io.sh`) lays that
 text in the feature channel's `notes/`, skipping a text the same as the last one
-— the report is printed at more than one point of a round. The bot sends every
+— the report is printed at more than one point of a round. With the review on
+this machine the topic hears no table after a pass: the pass's own line there
+says what is open, and the numbers said it again; the table goes to the topic
+when it is the only word on a round, a fix session's end with no pass after it
+or a gate that closed without one. The bot sends every
 note to the feature's topic in the order they came, each a message of its own and
 without a sound, and deletes it once sent (`keepawake/notices.py`); a message is
 never edited, so the topic keeps the history. A note the network kept back waits
@@ -104,7 +108,15 @@ at the laptop. The feed goes only to the topic: with none yet the file waits,
 lines a failed send took go back to it for an hour (`FEED_KEEP`), and a long
 batch is cut by whole lines, never through an HTML entity. With widgets on, the
 lines of a running process go into its widget instead, and one message follows
-when it ends (the widgets paragraph below).
+when it ends (the widgets paragraph below). Which lines go is one test,
+`headline` in `notices.py`, for the message and the widget alike; so what the
+phone must hear stays off an indent in sclaude — a sentence on one line, a
+heading that does not end in a colon over an indented list, and every change
+made outside (a merge, a promote, a publication) ends on a line of success, as
+a failure always did. A stretch that ends on one line of its own sets
+`ASK_FEED_QUIET` around it: its say and info stay off the topic, warnings
+still go — an automatic QA reaches it as "🚀 Preview <address> → QA accepted
+(auto) → PR #N ready for the merge".
 
 Each of these lines opens with its kind's icon, the one its tab carries
 where it has one (`phase_icon` in `steps.sh`): 🛠 a review fix session, 🔍
@@ -220,6 +232,25 @@ answer or warning takes every earlier one away, so the chat shows at most the
 one that holds now. A line the network kept is tried again on the next turn. The question about forgotten holders goes
 once nothing holds, someone typed, or no session is left; the "until what time?"
 prompt becomes the answer, or goes with its input box when the person leaves it.
+
+**A feature's topic keeps a journal** (`keepawake/tg_journal.py`), since
+Telegram keeps no history the machine can read back. Every call about the
+topic — from the bot (`Bot.call`) or from `sclaude-notify` (its sends and
+deletions, with `--in`) — and every update from it (the daemon's loop) is one
+JSON line in `.sclaude/local/feature/telegram-log.jsonl`: when, which way,
+what (`sendMessage`, `editMessageText`, `deleteMessage`, `sendWidget`,
+`editMessageWidgetData`, `answerWidgetQuery`, a message typed, a button
+pressed, a widget tapped), the topic and the message, the text or caption,
+the buttons' labels, a widget's data, the files' names, and whether Telegram
+took it, with its words when it did not. None of how sclaude talks to
+Telegram is kept: no token, no address, no chat id, no field of a payload named
+like a key, a hash, a signature or the widget's init data, no widget's HTML
+(its size only), no file's bytes. An edit or a deletion names only its
+message: the topic is found in the bot's record of the topic's messages. The
+file is in the feature's tree, out of git, and goes with the tree; a message in
+the main chat, and the topic's deletion after the tree is gone, have no
+feature to go to and are not kept. The retrospective reads it beside the
+terminal for what was said twice or said for nothing.
 
 **Active things can go as widgets** (off by default, below). Bot API 10.4 lets a message carry a
 small HTML widget whose state the bot changes silently (`editMessageWidgetData`)

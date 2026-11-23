@@ -72,7 +72,10 @@ it is started, and the topic takes the feature's name once it has one. After eac
 gets where the review stands: the last review session's runs, findings, fixed,
 closed without a fix, still open, on earlier fixes and raised again, with the
 report's verdict — a message of its own each round, so the topic keeps the
-history. And it follows what sclaude is doing there — each session that
+history. Everything that goes to the topic and comes back from it — messages,
+edits, deletions, widgets and their data, your replies and taps — is also kept
+in the feature's tree, `.sclaude/local/feature/telegram-log.jsonl`, never in
+git and with no token or key in it, for the retrospective to read. And it follows what sclaude is doing there — each session that
 starts and ends, and each step once it is done; a review fix session with
 what it is handed and what it leaves (findings not fixed yet, new, fixed,
 declined, commits), and the review on this machine as it runs — its start
