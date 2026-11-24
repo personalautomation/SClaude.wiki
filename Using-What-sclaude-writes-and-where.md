@@ -6,6 +6,7 @@
 | `.sclaude/local/feature/` | one feature's working state: the plan, logs, its database settings | the feature's worktree | never | never |
 | `.sclaude/local/demo/` | the feature's recorded demos: videos, steps, the page | the feature's worktree | never | never |
 | `.sclaude/local/terminal/` | terminal recordings the retrospective reads | the product's main checkout | never | never |
+| `.sclaude/local/retro-declined.md` | the proposals you turned down at a retrospective, never offered again — written only on your word, one line each | the product's main checkout (a retrospective's copy in its feature's tree) | never | never |
 | `.sclaude/local/dora/` | the product's DORA page and what it was built from | the product's main checkout | never | never |
 | `.vercelignore` | keeps `.env*` and sclaude's files out of a deploy | each tree sclaude deploys | no, unless the product tracks its own | — |
 | `~/.claude/sclaude/` | your cycle records, remembered choices, running dev servers | your home | never | — |

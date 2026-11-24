@@ -106,7 +106,17 @@ warning or an alarm is in it and the person is not at the terminal that printed
 it — the same test of the terminal's last keystroke that keeps questions silent
 at the laptop. The feed goes only to the topic: with none yet the file waits,
 lines a failed send took go back to it for an hour (`FEED_KEEP`), and a long
-batch is cut by whole lines, never through an HTML entity. With widgets on, the
+batch is cut by whole lines, never through an HTML entity. A line the message
+already says goes: the same line twice, or one a longer line carries whole, by
+whole words (`said_in`), when the line that carries it is at least as loud
+(`loudness`), so a warning is never dropped into a quiet line; of a line twice
+the loudest copy stays. The bot itself sends a plain message to a topic — no
+buttons, the topic named, not a reply to the person — unless the last such
+message there said the same, its times ("4m 05s") aside, as quietly and within
+the past two minutes (`Bot.send`, `same_text`, `SAID_WINDOW`); and an edit, a caption or a widget's state equal to what that
+message was last given in the past ten minutes (`EDIT_TRUST`) is not sent at all —
+Telegram's "message is not modified" still answers the first after a
+restart. With widgets on, the
 lines of a running process go into its widget instead, and one message follows
 when it ends (the widgets paragraph below). Which lines go is one test,
 `headline` in `notices.py`, for the message and the widget alike; so what the
@@ -160,8 +170,9 @@ how many findings it leaves open), and so is a plan a session changed, by how
 much: "Plan changed · +3 −1 lines" — the lines that changed are printed in the terminal.
 A step 4 session is a fix session: it fixes what the review found. Its line
 says what it is handed — "Step 4/7 review: fix session 1 resumed · findings:
-2 not fixed yet, 4 new · red: tests" — and the "Step 4 is not done" warning
-where the last round left the review: "findings: 3 fixed, 1 declined, 2 not
+2 not fixed yet, 4 new · red: tests" — and the "Step 4 is not done" line,
+without a sound since the next session opens by itself, where the last round
+left the review: "findings: 3 fixed, 1 declined, 2 not
 fixed yet, 4 new, 1 on lines since changed · 1 left to you · red: tests"
 (`brief` in `pr_context.py`). Both count from the fix session's last look at
 the pull request, its transcript's last entry: fixed and declined are the
@@ -409,7 +420,12 @@ in the command line, and the old `pgrep` did not see it at all. The channel is
 also occupied by one orchestrator: whoever comes second gives way and asks the
 terminal (in a tab a press on the phone opened, nobody is there: the question
 goes unanswered), otherwise it would overwrite the first's question and that one would
-hang, waiting for an answer that would no longer go to it. A question that
+hang, waiting for an answer that would no longer go to it. It says so once in
+its terminal (*Not sent to the phone: sclaude pid … holds this feature's
+questions*). The owner holds it while its pid is a live sclaude, with a
+terminal or without one (the bot starts sclaude with none on purpose); it is
+never signalled. A live pid that is not a sclaude — reused after the owner
+died — holds nothing, and the newcomer takes the channel. A question that
 outlived its owner (killed with Ctrl-C, an ssh session dropped) is not shown by
 the bot — it checks the `pid` and removes it.
 

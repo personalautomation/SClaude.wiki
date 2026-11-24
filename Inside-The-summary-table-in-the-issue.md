@@ -84,6 +84,20 @@ flaked on a loaded machine; one session spent half an hour to conclude just
 that. The flake stays on record as a line in `regression.notes`, so a stage
 green by itself is not taken for one that never went red.
 
+The rerun starts at the part that went red, with the parts after it, which
+never ran (`regression_rerun_from`): the parts before it went green on the
+same tree a minute earlier, and a full run red on e2e alone used to cost the
+whole stage again — lint, build, typecheck — to ask two specs once more. A red
+e2e (Playwright the `testRunner`) asks only its failed specs: the run keeps
+every one, path and line, in `regression.<stage>.failed_tests`
+(`regression_failed_specs … all`, not from a run cut off at its cap of
+failures), and the rerun hands them to the suite's command after `--`. A rerun
+after `build` serves the build the red run made rather than building again,
+and still queues and restarts the server as a whole run does. A green rerun
+records the tree green: no session ran between. The rerun after a session
+that ended blocked starts at the red part the same way, while the tree is the
+one that went red; moved, the stage runs whole.
+
 Every run keeps its own log, so the rerun leaves the red run before it in
 place (see "Logs" under the worktree). The fixing prompt names the folders and
 the file the failing set went red with (`log_red_since`), so the session

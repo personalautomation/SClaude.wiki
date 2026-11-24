@@ -89,8 +89,11 @@ feature's card from another's topic. The feature's actions are sclaude's own que
 (`sclaude actions`): the page shows it with its buttons and answers it through
 the channel (`answer_page`), naming the question it answers so an answer cannot
 land on the next one; options are grouped by where they lead (`ACT_*`). A
-feature at work — a session in any state but idle, or an orchestrator waiting on
-a question (`feature_busy`) — gets no second orchestrator from Continue or the
+feature at work — a session in any state but idle, an orchestrator waiting on a
+question, or sclaude running a regression for it, proved by the live sclaude
+that runs it — its pid in the state, or the regression queue's holder note
+(`feature_busy`, `regression_alive`; a guess by time alone, as the
+card may show, stops nothing) — gets no second orchestrator from Continue or the
 actions, in the chat or on the page.
 
 **Cards follow their session.** A topic's card is a message drawn once, so the
@@ -100,7 +103,20 @@ the record, written wherever a card is drawn), or where the feature stands did
 (`card_place`, `feature_place`: the step, and past the steps the session after
 them whose run is open). Past the steps the session is that open run's
 (`after_open`), not the first conversation live in the worktree: the
-epilogue's stays open beside the retrospective's. One `claude agents` answer serves
+epilogue's stays open beside the retrospective's; a regression's fix session
+sclaude has open (`fix_open`) comes before the step's conversation left idle
+beside it, and of two sessions live in the worktree the one at work. A session
+idle within a minute of its run's start (`FRESH_START`) reads as working: its
+first prompt is on its way. With no session at work, the card says what
+sclaude itself does (`sclaude_busy`, "🔵 sclaude is working: …") instead of
+"no session" or "idle": the caption of the process its widget shows while a
+process that printed for it lives (`notes/process.json`), else a regression
+running by the state while a live sclaude proves it (`regression_alive`: the
+run's own pid, `regression.<stage>.pid`, or the regression queue's holder note
+naming the feature and stage, its pid running sclaude), else the local review running by the state (believed three hours, as
+the process map believes it), else a question the orchestrator asks. Those words are part
+of what the card is compared by (`card_status`), so the card changes when
+that work starts and ends. One `claude agents` answer serves
 the whole pass; when Claude Code does not answer, nothing is redrawn. The
 minutes left of the session's prompt cache (`cache_left`, the status line's
 reckoning) are on the page only, drawn at each press.
