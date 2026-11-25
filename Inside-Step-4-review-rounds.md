@@ -360,6 +360,19 @@ paired each fix with the run after it, so the findings of the pull request's
 first run stood alone in a row `before` and the session that fixed them came
 next, with a cost and no findings.
 
+**The polish round's row.** When the gate owes the polish round it records
+the head the clean pass read (`polish_head`, `review_polish_owe`); the
+round that read it — the last one, if several did — is the polish round's
+(`polish_round`, in review_report.py and review_map.py alike, read by
+`polish_of` only once the polish was taken or while it is under way; none
+for a feature from before the record, nor for a polish owed and dropped). Its row names its session `simplify`, and
+its `fixed` counts the places its commits changed up to the next run's head
+— each hunk, a deletion or a binary file too, the person's asks
+(`asked_commit`: a `feat` commit or a `Requirement:` trailer) left out
+(`own_places`) — a count of places, which the total of findings leaves out.
+The review's map draws that round as a line across the icicles and a
+tinted column of the tree.
+
 **A finding on the fixes is one on lines they wrote.** `on fixes` counts the
 threads of a run that sit within `NEAR_LINES` of an earlier round's fixed
 thread, or of a line the feature's own commits since the run before wrote —
