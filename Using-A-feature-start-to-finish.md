@@ -117,9 +117,11 @@ cost. The review marks each finding important, a nit, or a bug older than the
 change, and the session weighs a finding by that mark: a minor one is the
 readiest to leave with a reason, and an older bug too big for this change is
 filed as an issue of its own. Once nothing is left open, one **polish round**
-runs before the step closes: `/simplify` over the whole pull request (with
-`simplify: on`). Its push is reviewed like any; in the report its row's
-session reads `simplify`, and `fixed` counts the places it changed. The step closes when the review has
+runs before the step closes: `/simplify` over what changed since step 2's own
+`/simplify` — the review's fixes and anything else changed since — or over
+the whole pull request when that point is not known (with `simplify: on`);
+with nothing changed since, there is no polish round. Its push is reviewed like any; in the report its row's
+session reads `simplify`, and each place it changed counts as a finding found and fixed, in the row and the totals. The step closes when the review has
 nothing left open, the preview is deployed and its tests pass.
 A pull request too big for one review to read well — past 5,000 changed lines,
 generated files left out — is read in **review blocks**. As step 4 starts, a
@@ -170,7 +172,7 @@ the session said. Wherever a demo plays in a feature's tree — step 2's
 in the product while recording — a check that failed, a fault it had to go
 round — is printed in sclaude's terminal. At night (`/isleep`) a finding the
 session would leave as it is does not hold the step till morning. A minor one the
-review posted, with no reply under it yet — nothing at risk for users, data or security, nothing promised changed, no check
+review posted, with no reply under it yet but the review's own "still open" — nothing at risk for users, data or security, nothing promised changed, no check
 weakened, nothing left to mislead whoever maintains the code, and within those
 limits grammar in a comment, a duplicate or an unlikely case with small
 consequences — the session resolves itself, with a reply saying it was resolved at
@@ -190,7 +192,7 @@ the review's map names it; `seams.2` is the second round of the last pass,
 over the seams between the blocks. A `w` is a value not known yet: a run
 still going, findings no session has started on, a launch whose cost comes
 when it ends. When the
-report says the rounds stopped converging, or that the fixes are feeding the review two rounds running, its verdict is red, and the
+report says the fixes are feeding the review two rounds running, its verdict is red, and the
 feature's topic is told once, with the keys that end the search for new findings. What a round leaves open goes back
 to a review session without a question: `s` (⏭ on the topic) is how the rounds
 end, `n` and `r` in sclaude's tab act at once. Leaving the session yourself

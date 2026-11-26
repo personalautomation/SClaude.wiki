@@ -28,7 +28,7 @@ sclaude drop <name>     # abandon a feature and remove its traces, here and on G
 sclaude epilogue [name] # write the status into the issue when the epilogue broke off; no name lists what waits
 sclaude friction <name> # review what got in a step's way and fix sclaude (offered after each step)
 sclaude deferred        # the monthly review of the friction put off (offered by itself)
-sclaude review-report <name>  # the review's rounds, findings fixed or declined, cost and trend
+sclaude review-report <name>  # the review's rounds, findings fixed or declined, and cost
 sclaude review-stats    # what review sessions cost in context, to tune when a round gets a fresh session
 sclaude propose         # send your commits to sclaude as a pull request
 sclaude workshop        # a session that changes sclaude with you, in a worktree of its own

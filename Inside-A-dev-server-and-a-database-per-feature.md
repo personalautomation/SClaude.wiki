@@ -59,11 +59,15 @@ Chrome resolves `*.localhost` by itself, but Node asks the system resolver,
 and a stock WSL Ubuntu answers ENOTFOUND. The suite then has to answer those
 names itself, in a test fixture.
 
-Every step starts by printing the address under the step's header — the
-first time that step runs in a sclaude process: a session taken up again
-for the next round of the same step leaves the lines under the banner
-out (`STEP_HEADER_SAID` in `run.sh`), as it does the database's line and
-Chrome's "already up" unless something was started. Where
+Every step starts by printing the address under the step's banner, once
+a step in a run of sclaude (`STEP_ANNOUNCED`, read by `run_step`): the
+review's next round in the same conversation (`REVIEW_KEPT_SAID`), a fresh
+session for its next findings and its polish round leave the banner and the
+lines under it out. A step gone back to (`step_rewind_to`, a QA hand-back
+among them), the next part (`parts_built`) and the next review block are
+announced again. The
+database's line and Chrome's "already up" are said once a process, on any
+round, unless something was started. Where
 the proxy's page can list the feature's users — through the proxy, with
 `devLogin` in the project's config and a local database of the feature's own
 (`dev_users_address`) — it is that page, each user a sign-in without a
@@ -88,7 +92,10 @@ project needs. On WSL a block is also clear of the ranges Windows keeps
 (`netsh int ipv4 show excludedportrange protocol=tcp`): Docker Desktop cannot
 publish a port there, though nothing listens on it, and WinNAT can reserve most
 of 55000-55990 at boot. A recorded block that Windows has come to keep since is
-given up for another, and a start Docker refuses for its ports says so, rather
+given up for another — a stack still running on the old block is stopped, its
+data kept, and started on the new one, or the feature would be pointed at ports
+nobody listens on; one the stop cannot move falls back to the shared database
+with a warning — and a start Docker refuses for its ports says so, rather
 than failing the same way at every step. For a typical web app that is a handful of containers and a
 few hundred MB, up in under a minute the first time. It is filled once: with a copy of the main local
 database's data when the project sets `copyFromMain` and the main stack is up —
@@ -149,7 +156,10 @@ kept. It never stops a feature while anything is working in its tree: a claude
 session, a regression, a shell. The start goes through `sclaude dev
 --no-browser` and the stop through `sclaude dev --stop`, so the proxy decides
 only when; the PATH they need — nvm's node among it, which systemd does not
-have — is the one sclaude last ran with, left in the registry. A start that
+have — is the one sclaude last ran with, left in the registry; with a plain
+dev command (one program, no shell syntax), only a PATH that command is found
+on is left there, so a start from a process without it keeps the last good
+one. A start that
 fails shows its log and waits for "Try again" rather than looping. The local
 regression brings the feature up itself before its parts run.
 

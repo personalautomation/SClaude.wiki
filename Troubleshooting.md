@@ -128,8 +128,8 @@ the step, so it closed without a final look. If the review was still running,
 check the pull request on GitHub; nothing else needs doing.
 
 **`Nothing is left open on PR #N: a polish round`** — the review found nothing
-more, and one session cleans the whole change with `/simplify` before step 4
-closes. Turn it off with `simplify: off` ([simplify](Configuration#simplify)).
+more, and one session cleans what changed since step 2's `/simplify` (or the
+whole change, the line says which) before step 4 closes. Turn it off with `simplify: off` ([simplify](Configuration#simplify)).
 
 **`Yours to resolve on GitHub — you decided to leave these as they are:`** —
 threads you chose to leave still count as open until resolved. Open each link,
@@ -177,6 +177,19 @@ feature's own stack did not start; the log in its tree says why. `sclaude dev
 --rebuild-db <name>` builds and fills it again. *Docker could not publish
 ports* on Windows means a reserved port range: the message names the commands
 that free it.
+
+**`database: could not stop this feature's stack on its old block of ports`** —
+its block of ports moved (on Windows, to a range the system came to reserve)
+while the stack ran, and stopping it to start it on the new block failed, so
+the feature falls back to the shared local database. `db.log` in its tree says
+why; `sclaude dev --stop <name>` and then `sclaude dev <name>` start it on the
+new block.
+
+**`database: \`npx\` is not on this process's PATH`** (or **`the dev server did
+not start: \`npm\` is not on this process's PATH`**) — the process that started
+the feature cannot find the command the product's config runs, so nothing was
+started; the database and the code are fine. Run `sclaude dev <name>` from a
+shell where that command works.
 
 **`Which database should features on this machine work against?`** — asked once
 per machine. A production environment is never offered for a feature, and

@@ -36,6 +36,15 @@ Nothing moves the column back. It returns to `In QA` the ordinary way, when the
 fix's own preview regression goes green — doing it "helpfully" here would be
 fighting the board with the person who just moved it.
 
+**The watch ends when QA's yes has been used.** Once QA accepted the preview
+and the pull request is merged, `remind_prod` stops it (`watch_stop`), before
+the issue is held open for the rest of the cycle. Left armed, the timer read
+sclaude's own moves as QA's: the issue reopened after the merge — which a
+board puts in its backlog — as a hand-back, "returned to development", and
+its close at production as an acceptance still waiting for the merge. A
+feature merged before QA answered keeps its watch: handing a merged feature
+back is still QA's to do.
+
 ---
 
 *Generated from [`docs/sclaude.md`](https://github.com/personalautomation/SClaude/blob/main/docs/sclaude.md); edit it there, then rebuild with `wiki/build.py`.*

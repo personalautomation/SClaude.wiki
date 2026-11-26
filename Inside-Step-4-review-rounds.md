@@ -16,7 +16,11 @@ green — step 4 opens no session at all and closes at once, saying which of
 the three it was.
 
 **A local pass's answer is taken only whole.** It is text — findings as
-`### <path>:<line> — <title>` sections, then `FINDINGS: <n>` and the line
+`### <path>:<line> — <title>` sections, a `RESOLVED: <id> — <how>` line for
+each open thread the code no longer has and an `OPEN: <id> — <what is still
+missing>` line for one fixed only in part — posted on that thread as a
+`Still open:` reply, and handed to the next pass beside the thread with the
+word to leave `OPEN` out while it still holds — then `FINDINGS: <n>` and the line
 `REVIEW: complete` (`DONE`), written once the code-review skill and every
 agent it started have finished; not `--json-schema` structured output, which
 the forked skill takes for itself, its findings never reaching the session.
@@ -305,10 +309,13 @@ Its snapshot of the pull request lists only the review threads still
 open — the resolved ones are counted, not repeated — so the new round starts
 with the new findings and nothing else.
 
-**Rounds that stop converging are said, once.** The report after each round
-ends on a verdict from the findings per round. When it says "Not converging"
-over four rounds or more (`stuck` in `review_report.py`), the next fresh
-session is preceded by a warning in the feature's topic that names the keys
+**Rounds fed by their own fixes are said, once.** The report after each round
+ends on a verdict — the share acted on below its floor, the fixes feeding the
+review, nothing open — and on no trend of the findings per round: the person
+reads that off the table's column, and a rule for it (a moving average) said
+"climbing" over 1, 2, 1. When the fixes feed the review two rounds running,
+over four rounds or more (`stuck` and `feeding_streak` in
+`review_report.py`), the next fresh session is preceded by a warning in the feature's topic that names the keys
 ending the search — `s` while a review pass runs, ⏭ on the topic
 (`review_stuck_say`); the terminal has the verdict in red under the report and
 `[s]` on every status line of the review, and is not told again. Said,
@@ -324,11 +331,8 @@ same conversation within seconds when it had committed nothing. A question here
 came to answer it, though the keys already said everything it asked; it is
 left only at `[g]`'s ceiling below. Before the keys, one two-line change took
 fifteen rounds unasked through a morning, the box unticked and its line
-promising a question; the status line now says what each key does. On one
-pull request the verdict said "Not converging" eighteen rounds in a row, each
-followed by a fresh session, until the person stopped it by hand. The same
-warning follows "the fixes are feeding the review" said two rounds running,
-after four rounds or more (`feeding_streak`): the count can fall and the rounds
+promising a question; the status line now says what each key does. The
+count can fall and the rounds
 still go on, each on the last one's fixes — four fresh sessions in a row once
 rewrote comments the one before had written. Not on one round: a last finding
 that happens to sit on an earlier fix says it too.
@@ -369,7 +373,10 @@ for a feature from before the record, nor for a polish owed and dropped). Its ro
 its `fixed` counts the places its commits changed up to the next run's head
 — each hunk, a deletion or a binary file too, the person's asks
 (`asked_commit`: a `feat` commit or a `Requirement:` trailer) left out
-(`own_places`) — a count of places, which the total of findings leaves out.
+(`own_places`). Each place counts as a finding found and fixed, like the
+review's own: in the row's `found` and `fixed`, in the totals, in the brief
+sent to the topic and in "Fixed X of Y" — once the polish session has ended;
+while it goes on the row waits (`w`) and the places are not counted yet.
 The review's map draws that round as a line across the icicles and a
 tinted column of the tree.
 
@@ -381,8 +388,7 @@ by the runs' `headSha`). By the threads alone, a round whose findings were
 all on a new function, the guide or a migration a fix had added read as
 none on the fixes. A run's `took` is timed from its last attempt's start
 (`startedAt`): re-run after a usage limit, it once counted the hours of the
-wait. The verdict says a last round that found nothing as convergence
-before any average, and the share acted on is taken over the settled
+wait. The share acted on is taken over the settled
 findings, a run's open threads left out only while its fix goes on or no
 later run has finished — what a later run left open was left to somebody
 else.
@@ -436,11 +442,11 @@ opens the new pull request, so step 4 records it on its way in and before it
 closes (`capture_reopened_pr` in `github.sh`). Counted with the new
 one, the merged one's rounds, whose threads the report no longer reads, showed
 as rounds that found nothing, and the new pull request's first findings were
-taken for a review that stopped converging.
+judged with the merged one's rounds.
 
 **Leaving step 4's session does not close it on its own.** After the session exits, the step closes only once the automatic review has finished with the pushed head and left nothing open: no check running or red (the findings check among them) and no unresolved review thread (`pr_context.py --close`). Otherwise sclaude waits for a running review and sends what is open back to a review session, unasked; a session the person left themselves with `[g]` off holds the step open instead, and the question — back to a session, then closing anyway — is left only at `[g]`'s ceiling. A findings check red only because the review on GitHub handed back before it finished ("review did not finish", `UNFINISHED_TITLE`, with no thread open and nothing else red) is no work for a session: both questions answer `unfinished`, the gate reruns the review job's run (`gh run rerun`, `review_unfinished_rerun`) once on that head by itself (`.sclaude/local/feature/review-unfinished.head`), and if it does not finish again asks "Go on with this head unreviewed?" — `n` runs it again, `[g]` does so for `REVIEW_GO_ON_RETRIES`, and a yes closes the step saying the pull request was not reviewed. Any other red is dealt with first, and on the way out so are threads the person kept (on the way in they are reported as the step closes, as on a clean entry); each rerun is waited for with a fresh `REVIEW_WAIT_MAX`; left open on the way in (no answer, or a rerun that would not start) the step stops, telling the terminal and the topic, rather than open a session. Two questions of the review on this machine stay: the 1-3 choice once the person ended the search (check the fixes, close, leave it), and "Go on with this head unreviewed?" after a pass that did not run. `[g]` answers the first itself, and takes the second's place for `REVIEW_GO_ON_RETRIES` (ten) retries with growing pauses, then asks it.
 
-**Minor findings and the polish round.** `/code-review` marks each finding important, pre-existing or nit (Claude Code 2.1.328). The local review asks for the mark in each heading (`### <path>:<line> — [<severity>] <title>`, `SEVERITY` in `local_review.py`) and the GitHub workflow's prompt posts every finding itself; a nit or a pre-existing one opens with `MINOR_MARK` (`<!-- sclaude:minor nit -->`, `pr_context.py`). It is counted open like any finding; the mark is for weighing: `review.md` makes a minor one the readiest to propose leaving, has a pre-existing bug too big for the change filed as a sub-issue and resolved with `Left as it is, filed as #<n>:`, and `brief` says how many of the open findings are minor. Where the gate would close the step on `ok` (or on `unknown`, GitHub not answering), `review_polish_due` (`review_gate.sh`) asks whether the polish round is owed: once a feature (`polished`, the feature's own mark, which nothing clears), with `simplify: on` (`project_simplify_mode`), on a head the review read (not under `review: off`, not after the person let a head go unreviewed, not on a pull request merged or closed, which `--close` answers `gone: merged|closed`), at the last review block only, and none once the person ended the search. `review_polish_owe` marks the round `due` (`steps.review.polish`, a field of the round like the others, cleared by a rewind, a block's close and "Close step 4 anyway", after which a later step 4 owes the round again) and clears the session, and the gate sends it back as open work (`open: a polish round is owed…`) the ordinary way — held when the person left the last session with `[g]` off, counted against `[g]`'s ceiling; `review_skippable` does not skip a review whose polish is due, and `render_prompt` turns `due` into `<if:polish>` in `review.md`: `/simplify` over `git diff origin/<base>...HEAD`. The first gate after that session sets `polished` and clears `due` (`review_polish_taken`), so the rounds its push may start are ordinary ones. Step 2 runs `/simplify` too, before its demo (`<if:simplify>` in `code.md`), a part's session over `git diff <part-base>...HEAD`.
+**Minor findings and the polish round.** `/code-review` marks each finding important, pre-existing or nit (Claude Code 2.1.328). The local review asks for the mark in each heading (`### <path>:<line> — [<severity>] <title>`, `SEVERITY` in `local_review.py`) and the GitHub workflow's prompt posts every finding itself; a nit or a pre-existing one opens with `MINOR_MARK` (`<!-- sclaude:minor nit -->`, `pr_context.py`). It is counted open like any finding; the mark is for weighing: `review.md` makes a minor one the readiest to propose leaving, has a pre-existing bug too big for the change filed as a sub-issue and resolved with `Left as it is, filed as #<n>:`, and `brief` says how many of the open findings are minor. Where the gate would close the step on `ok` (or on `unknown`, GitHub not answering), `review_polish_due` (`review_gate.sh`) asks whether the polish round is owed: once a feature (`polished`, the feature's own mark, which nothing clears), with `simplify: on` (`project_simplify_mode`), on a head the review read (not under `review: off`, not after the person let a head go unreviewed, not on a pull request merged or closed, which `--close` answers `gone: merged|closed`), at the last review block only, and none once the person ended the search — nor when nothing changed since step 2's own `/simplify` (the trees compared, not the commits). That point is `steps.code.head`, the head a step 2 session ended on with its own done marker and no key of sclaude's tab said (`review_polish_mark`, from `session_ended`; cleared on any other end — /exit, [n]/[N], [R] — which may follow commits no `/simplify` read: a longer polish, never a commit left unread; unset for a part's session, which simplifies its part alone, and under `simplify: off`); `review_polish_base` answers it only while it is still under HEAD with no merge commit between, so a rebase or main merged in falls back to the whole change. `review_polish_due` leaves it in `REVIEW_POLISH_BASE` for the gate's line, which says which reach the round has; the round's prompt asks `review_polish_base` again when its session opens (`<polish-base>` and `<if:polish-since>` in `render_prompt`). `review_polish_owe` marks the round `due` (`steps.review.polish`, a field of the round like the others, cleared by a rewind, a block's close and "Close step 4 anyway", after which a later step 4 owes the round again) and clears the session, and the gate sends it back as open work (`open: a polish round is owed…`) the ordinary way — held when the person left the last session with `[g]` off, counted against `[g]`'s ceiling; `review_skippable` does not skip a review whose polish is due, and `render_prompt` turns `due` into `<if:polish>` in `review.md`: `/simplify` over `git diff <polish-base>...HEAD`. The first gate after that session sets `polished` and clears `due` (`review_polish_taken`), so the rounds its push may start are ordinary ones. Step 2 runs `/simplify` too, before its demo (`<if:simplify>` in `code.md`), a part's session over `git diff <part-base>...HEAD`.
 
 **Every commit a step's session makes names it.** sclaude launches claude with `core.hooksPath` pointed at `sclaude/githooks` through `GIT_CONFIG_*` in that process's environment only; its `commit-msg` adds `Sclaude-Session: <id>` — the id the issue's table and `claude --resume` use — at the end of the trailer block, and every hook there then runs the project's own hook of the same name. A row in the issue finds its commits with `git log --grep=<id>`. Commits made by hand are untouched.
 
