@@ -136,7 +136,9 @@ its file (`db_stale`). A stack that differs is reset and filled again, as by
 `sclaude dev --rebuild-db`, and the line says which migrations it was for.
 
 `.sclaude/local/feature/db.env` points the feature at it, and every process sclaude starts
-there sources it — the dev server, the local regression, the claude session.
+there sources it — the dev server, the local regression, the claude session
+of a step, and the friction review and the retrospective, which may fix the
+product on its branch and check the fix.
 It carries `SUPABASE_WORKDIR`, so the database CLI typed in the session
 reaches this feature's database and no other. A plain `db reset` of it is
 refused (`supabase-own-reset`): it would empty the database for good, since

@@ -42,7 +42,10 @@ governs `supabase db push` allows it only on an environment the project does
 not protect, and only when `.env.local` and the CLI's link agree — silence is
 not permission. A push that names its own target is judged by it instead:
 a database URL (`--db-url`, or CLI 3's `--remote <url>`, with or without `=`)
-passes only when it is local, a project named by ref or branch (`--remote
+passes only when it is local — written out, since a variable or a
+substitution cannot be read: that refusal says to write a local address out
+and carry on rather than stop, and that a remote one is refused either way,
+so a variable holding one is not to be expanded — a project named by ref or branch (`--remote
 <ref>`) is refused, and
 `--local` passes; `migration up`, `migration down` and `db reset` that name a target are held
 to the same rules, and without one they work on the local stack. A push that names nothing is read as CLI 2 reads it, aimed
