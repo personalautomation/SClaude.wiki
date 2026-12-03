@@ -124,12 +124,10 @@ and no friction review.
 The column above says *that* a review changed something; it cannot say what,
 and a reader was left to work out which commits fell between two steps of a
 feature. So `run_friction` keeps the feature tree's `HEAD` from either side of
-a review that committed (`project_from`, `project_to`) — it already compares
+a review that committed (`ranges`, one for each review of the key) — it already compares
 the two to decide whether to push — and the summary turns that range into
 commit subjects with `git log`. A review no longer commits to sclaude itself:
 what it would change there goes through the workshop (see "The workshop").
-A state from before that change may still carry an orchestrator range
-(`from`, `to`), which is read in sclaude's checkout.
 
 A row is one commit, and the step is named once per review, so a review with
 four commits reads as one piece of work rather than four unrelated ones.

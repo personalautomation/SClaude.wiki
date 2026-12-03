@@ -21,7 +21,11 @@ enters step 2 of a feature with no pull request yet — so a plan split after
 step 2 began is taken up too, and a feature further on is never split under
 it — and again on a replan while part 1 is being built. Such a replan that no
 longer splits the feature undoes it (`parts_uncapture`): part 1's branch is
-fast-forwarded back into the feature's branch.
+fast-forwarded back into the feature's branch. A conversation opened for part
+1 (`parts.1.session`, `parts_opened`) gives way to a new one for the whole
+feature; one that was the whole feature's before the split carries on. The
+gate comes off either way: a part's marker is no word on the whole. While
+step 2's session is open elsewhere, nothing is undone.
 
 **Three phases, told apart by the state.** `parts_building` — `parts.built`
 not yet true: step 2, one part at a time (`parts.current`). `parts_whole` —
@@ -48,7 +52,12 @@ with, up to three rounds; a request the person makes goes where the session
 puts it, now or into a later part of the plan. It asks nobody whether it
 works and ends on its marker (`<if:part-alone>`), unless `partAccept` is
 `each` (`project_part_accept`): then its demo and the Accept question, as any
-step 2 (`<if:asks-accept>`). Its no-change end is skipped. When its
+step 2 (`<if:asks-accept>`). The marker sets `steps.code.gate` as the session
+ends, with who took the work in `accept_by` (`code_taken`), once the part has a commit of its own (`parts_committed`); without it —
+`/exit`, or nothing committed — `after_step` asks whether to take the part as
+built. A marker is no Accept: a gate it set is asked about too once
+`partAccept` has become `each`, and a no, or a remark typed after no answer,
+takes the gate off. Its no-change end is skipped. When its
 regression is green, `after_step` hands over to `parts_built`: the step's
 record kept under `parts.<n>.steps`, step 2 afresh for the next part — or,
 after the last, `parts.built` and step 2 on the last part's branch.

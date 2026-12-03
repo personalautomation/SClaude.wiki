@@ -49,7 +49,10 @@ the ones with nothing left to hold — their pull request merged. A worktree you
 opened yourself, beside sclaude's, is among them once main holds its merged
 pull request and nothing in it is uncommitted; deleting it takes its ignored
 files (build caches, a copied `.env`) with it. One answer covers the whole
-list: `n` keeps every branch on it.
+list: `n` keeps every branch on it. While a worktree is missing — deleted by
+hand, or on a drive not mounted — empty branches with no pull request are not
+offered, since one may belong to its feature; once the worktree is gone for
+good, `git worktree remove <path>` clears its record.
 
 ## Pages
 

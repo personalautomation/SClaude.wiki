@@ -59,7 +59,9 @@ while a part is built and the session decides where it goes: now, when it
 touches what is built; into a later part of the plan, when that part covers
 it. Nobody is asked whether a part works — unless the project sets
 `partAccept` to `each` (`sclaude config`), and then each part ends on its demo
-and your Accept too.
+and your Accept too. You are asked as well when you leave a part's session
+with `/exit` before it says the part is built, or when the part has no
+commit of its own: the next part starts only on your yes.
 
 You still see each part as soon as it is built. Between two parts, before the
 next one starts, sclaude records a demo of what the part just added — only

@@ -3,7 +3,10 @@
 has nothing left to hold: a branch with a merged PR and a branch whose remote
 copy is gone (GitHub removes it after the merge). Everything else is shown as a
 list with no offer — unpushed commits, a PR closed without a merge, a feature
-with a live worktree. A worktree opened by hand (no `.sclaude/local` in it)
+with a live worktree, and every branch of one built in parts, its own included
+while the worktree is on a part's. While any worktree is missing (deleted, or
+on a drive not mounted), an empty branch with no pull request is kept too: its
+feature's state, which would say whose it is, cannot be read. A worktree opened by hand (no `.sclaude/local` in it)
 is the exception: once main holds everything its branch carries through a
 merged PR, a clean one is offered for deletion with its branch, the worktree
 removed first, its ignored files (build caches, copied `.env` files) with it;

@@ -16,7 +16,8 @@ The four lines that put a step back — clear its `done`, clear its `finished`,
 name the new current step — are now `step_rewind_to` in `steps.sh`, shared by
 this, by the regression's rewind after a red deployed stage, and by
 `sclaude replan`. They differ only in which steps they name: one, one, and all
-four.
+four. A replan keeps step 2's conversation, and `run_step` tells it to read the
+new plan as it next opens (`steps.code.replanned`).
 
 ---
 
