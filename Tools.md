@@ -22,8 +22,8 @@ How the parts work inside, and why they were built that way, is in
 [`docs/sclaude.md`](Inside-sclaude) and [`docs/keepawake.md`](Inside-keepawake).
 sclaude's cycle drawn as BPMN — every lane, every way back, every command and
 where it leads, interactive and printable — is
-[`docs/presentations/bpmn_diagrams.html`](https://personalautomation.github.io/SClaude/presentations/bpmn_diagrams.html),
-one page, [on GitHub Pages](https://personalautomation.github.io/SClaude/presentations/bpmn_diagrams.html) or from a checkout.
+[`docs/presentations/bpmn_diagrams.html`](https://sclaude.dev/presentations/bpmn_diagrams.html),
+one page, [on GitHub Pages](https://sclaude.dev/presentations/bpmn_diagrams.html) or from a checkout.
 
 ## Pages
 

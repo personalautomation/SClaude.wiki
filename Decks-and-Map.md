@@ -9,13 +9,13 @@ and rebuild.
 
 Each is one self-contained page: open it in a browser and page through with
 the arrow keys; on a phone the slides stack into one column. They are published
-on GitHub Pages, served from `docs/` on `main` (https://personalautomation.github.io/SClaude/presentations/),
+on GitHub Pages, served from `docs/` on `main` (https://sclaude.dev/presentations/),
 next to the landing page `docs/index.html`; GitHub's own file view shows only
 the source. The decks are built from
 `docs/presentations/src/` by `python3 docs/presentations/build.py`; edit the
 sources and rebuild rather than editing the built pages.
 
-Beside them, [`bpmn_diagrams.html`](https://personalautomation.github.io/SClaude/presentations/bpmn_diagrams.html)
+Beside them, [`bpmn_diagrams.html`](https://sclaude.dev/presentations/bpmn_diagrams.html)
 is the process map: the cycle at a glance, the whole
 process as BPMN with every lane and every way back, how a session changes
 sclaude itself (the blocks marked W), the friction review that follows the
