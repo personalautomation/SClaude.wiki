@@ -269,6 +269,9 @@ off; so is `k`'s box, which turns green when ticked. `n`, `N`, `R` and `k` need 
 the mark off when it closes the session itself, and a mark whose pid is gone
 offers nothing: a launch after the close (the workshop's reopening) or after
 a sclaude that was killed is not offered keys that nothing would carry out.
+A watcher whose sclaude is gone goes too (`kill -0` on it each pass), and the
+phone hears of a usage limit once whichever watcher saw it: the first one to
+make `$TMPDIR/sclaude-limit-told-<entry>` sends it.
 `session_watch_stop` tells a step's session from the rest by the kind it was
 given.
 
