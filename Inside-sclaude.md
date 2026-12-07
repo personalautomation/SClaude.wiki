@@ -12,6 +12,7 @@ way it does.
 - [The menu and the action list](Inside-The-menu-and-the-action-list)
 - [The process map](Inside-The-process-map)
 - [Starting from an issue](Inside-Starting-from-an-issue)
+- [Auto mode](Inside-Auto-mode)
 - [Acceptance criteria](Inside-Acceptance-criteria)
 - [The board and its dates](Inside-The-board-and-its-dates)
 - [What a step's session is given](Inside-What-a-step-s-session-is-given)

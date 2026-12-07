@@ -332,6 +332,7 @@ began, whatever their kind:
 | local review pass | opus, `claude -p` | read-only | With the project's review set to `local`: finds problems in the pull request before step 4's session | a row per pass the journal recorded, with the findings it posted; the findings land on the pull request, the report in the feature's Telegram topic |
 | friction matching | haiku, `claude -p` | no tools | One call that matches proposed rules to the ones already put off, when there are any to match them to | not a row of its own: it keeps no conversation; the "friction put off" row that follows it says the proposals were put off |
 | monthly friction review | opus / medium | `plan` | `sclaude deferred`: the rules put off across features | not on a feature's issue: it belongs to none |
+| queue ordering | sonnet, `claude -p` | read-only | `sclaude auto`: reads the open issues once and orders them, saying why | not on an issue: it belongs to none |
 | sclaude's workshop | opus / medium | `plan` | `sclaude workshop` (the bot's 🛠): changes sclaude with you in a worktree of its own, reviews it and publishes it on your word | not on an issue: it belongs to no product |
 
 ---
