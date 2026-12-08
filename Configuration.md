@@ -80,6 +80,12 @@ Where the pull request's review runs at step 4.
   minutes and its Claude token. When its Claude job cannot run (the
   subscription's limit, no Actions minutes, a runner without network), step 4
   stops and says why.
+  A repository with no review workflow at all — no review check on any commit
+  of the pull request, and no active workflow with a review word in its name
+  or its file's name (a workflow answering @claude mentions is not one) — is
+  not reviewed: step 4 closes with no session, saying the pull request was NOT
+  reviewed and how to have it reviewed. That holds with no checks at all too;
+  just after a push sclaude waits for the review's check before deciding.
 - `github-local` — the same, and when the workflow cannot run the feature moves
   to the review on this machine for the rest of its life, and other features
   for a while after.
@@ -128,7 +134,9 @@ Who merges the pull request once QA passed.
 - `auto` — sclaude merges as soon as QA passed and GitHub allows it, and carries
   on.
 
-Never before QA: with `qa: github`, `merge: auto` still waits for the board.
+Never before QA: with `qa: github`, `merge: auto` still waits for the board —
+unless there is no preview for QA to look at (no `deploy.preview` and not on
+Vercel, below).
 
 ## ship
 
@@ -137,7 +145,8 @@ Whether the merge goes on to production.
 - `ask` — after the merge sclaude asks "Ship to production?".
 - `auto` — shipped without the question. It is still asked when QA or a check
   was passed over on the way, or when other features' code merged since the
-  last ship would go out with it.
+  last ship would go out with it. A product with no preview has no QA to pass
+  over: its features ship after the merge unasked.
 - `off` — sclaude never deploys production; the issue closes as merged and
   accepted, and shipping is done by hand.
 
@@ -326,8 +335,10 @@ How the product is put on hosting:
 
 Absent, Vercel's commands where the product uses Vercel (named in the team's
 `integrations`, below, or a `.vercel` link in the repository), and none
-otherwise: the preview stage then fails at once naming the missing key, and
-production is never offered, as with `ship: off`. A rollback of production is
+otherwise: with no preview there is no preview stage and no QA on one — the
+pull request goes to the merge after the review — and with no production
+deploy production is never offered, as with `ship: off`. A product built
+only on this machine needs neither. A rollback of production is
 known for Vercel alone.
 
 ## secrets
@@ -415,7 +426,8 @@ Credentials stay in the `.env` files, never in this one.
 - `protected` — real data: no feature is pointed there and no session may
   switch a tree to it. The protected one is production.
 - `siteUrl` — where production answers; the production regression runs
-  against it. An environment whose `siteUrl` is not on localhost is never run
+  against it. Production without one has no production regression, and a
+  feature goes on to its end after the ship as with `prodRegression: none`. An environment whose `siteUrl` is not on localhost is never run
   against locally. With several protected entries, the one on `https` is
   production.
 - `deployed` — one with no fixed address, such as previews, which a local dev

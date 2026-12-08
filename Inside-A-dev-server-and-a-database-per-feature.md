@@ -88,6 +88,14 @@ own git directory; a submodule is the tree's own, as git itself answers
 (`dev_in_tree`, `dev_other_checkout`). keepawake finds such a server's log in the nearest
 directory above it that holds one, with the same two exceptions.
 
+A server sclaude started for the tree that still listens on a port the tree no
+longer records — the feature moved while it ran — is stopped before the next
+start (`ensure_dev`): a framework with one dev server a directory refuses
+every start while it runs, and the proxy answers 503 at the recorded port. It
+is known by the `SCLAUDE_DEV_TREE` the start gave it, so a server a session runs
+in the tree for its own tests is left alone, and so is one started for the port
+recorded now (its `PORT`): a part of a start still compiling.
+
 **Every feature on the local database has a Supabase of its own.** Two features
 on one local stack see each other's schema — a migration written in one lands
 under the other — and a `db reset` in one wipes the other's data. So when a

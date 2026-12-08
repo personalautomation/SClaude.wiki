@@ -15,6 +15,13 @@ there is no merger to hand it to: the PR is marked ready and summarised, but
 stays in its column and assigned to its author, because sclaude merges it next.
 Where that merge does not go through, the PR is the author's to finish. The
 line `remind_prod` opens with says who makes the merge by the same setting.
+Where no column will ever carry QA's word — no issue, an issue on no board,
+a board with no `Done` column — there is nothing to hand over: the draft is
+marked ready as soon as the preview is green (`remind_prod`), and the merge
+question says that nobody signed off. With no QA column, or the issue found on no
+board, the terminal promises no column move (`watch_armed_said`); with no QA
+column the history records no move into QA, and
+the process map's replay adds neither QA place for the hand-off.
 
 The hand-off does not need anybody at a terminal. sclaude runs it while it
 waits for QA. The QA timer runs it too, through `sclaude _handoff <feature>` in
