@@ -78,7 +78,15 @@ shows it beside the dev server's state.
 
 A port found held by a process from another directory is not ours to take back:
 the feature moves to another port and says so, rather than offering to kill
-somebody else's server.
+somebody else's server. "Another directory" is one outside the tree: a server
+working in a directory below it (a monorepo's dev command runs it from a
+package, `pnpm --filter`, `npm --prefix`) is the tree's own, kept, stopped and
+restarted like one started at the root — except below the tree's `.sclaude/`,
+which holds sclaude's files, not the product, and inside another checkout
+nested in the tree, such as an agent's worktree or a repository with its
+own git directory; a submodule is the tree's own, as git itself answers
+(`dev_in_tree`, `dev_other_checkout`). keepawake finds such a server's log in the nearest
+directory above it that holds one, with the same two exceptions.
 
 **Every feature on the local database has a Supabase of its own.** Two features
 on one local stack see each other's schema — a migration written in one lands

@@ -7,6 +7,7 @@ way it does.
 ## Pages
 
 - [The command hook](Inside-The-command-hook)
+- [The key broker](Inside-The-key-broker)
 - [The project's config](Inside-The-project-s-config)
 - [Staying current, and the code's layout](Inside-Staying-current-and-the-code-s-layout)
 - [The menu and the action list](Inside-The-menu-and-the-action-list)

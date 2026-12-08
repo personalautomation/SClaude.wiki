@@ -106,7 +106,11 @@ covers lines it did not show. In the feature's history these are `red`,
 `asked`, `reopened` and `dropped`, beside `sent-back`, `main` and `pr`.
 
 **Publishing**, from `claude_launch` once the session exits
-(`workshop_after_session`): with the head ready, `workshop_publish` fetches
+(`workshop_after_session`) — unless it ended on `R`, which stops sclaude
+there: the change then waits for the tree's next opening
+(`workshop_pending`), which checks it again or asks about it, and reopens
+that session, kept in the record, if the checks or the person decide so.
+With the head ready, `workshop_publish` fetches
 `origin/main`; for a maintainer it rebases onto it and squashes it into one
 commit (`squash-message`: the first commit that is not a review round leads,
 the rest are listed, the trailers merged) — main out of reach or a conflict
@@ -132,7 +136,14 @@ the output goes to `.sclaude/local/instruments-tests.log` beside the
 workshop, one file per tree). Red right after the session that made the
 change reopens that session, unasked (`WORKSHOP_RED_WORD`, with the red files
 and the log): it still has the change in mind, and a flaky test or one red on
-the base is as much its to fix. Twice at most; then it is the question. Green,
+the base is as much its to fix. Twice at most; then it is the question. A
+session reopened so — or by the question's reopen — is watched as its first
+launch was (`workshop_relaunch`): the watcher that closed it on its marker
+has ended, so one is started with the first one's arguments, the session is
+told its marker is gone (`marker_gone`), a usage limit or `r` reopens it as
+any launch's does (`claude_launch_resumes`), and a key's word (`N`, `R`) is
+left for the caller's `session_watch_stop`. Without it the reopened session
+wrote its marker and waited for `/exit`. Green,
 it is asked when there is something to ask — a hit, or `sclaude.contribute`
 other than `send` — and otherwise goes on unasked. A maintainer's goes to
 `HEAD:main`; where `sclaude.update` is `auto`, the live checkout is

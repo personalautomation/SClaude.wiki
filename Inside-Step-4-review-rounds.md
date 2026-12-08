@@ -267,8 +267,9 @@ off; so is `k`'s box, which turns green when ticked. `n`, `N`, `R` and `k` need 
 `session_watch_start` marks one with `$TMPDIR/sclaude-watch-<session>`
 (`session_watched_file`), which holds its kind and its pid. The watcher takes
 the mark off when it closes the session itself, and a mark whose pid is gone
-offers nothing: a launch after the close (the workshop's reopening) or after
-a sclaude that was killed is not offered keys that nothing would carry out.
+offers nothing: a launch after a sclaude that was killed is not offered keys
+that nothing would carry out. The workshop's reopening has a watcher of its
+own (`workshop_relaunch`), and its keys with it.
 A watcher whose sclaude is gone goes too (`kill -0` on it each pass), and the
 phone hears of a usage limit once whichever watcher saw it: the first one to
 make `$TMPDIR/sclaude-limit-told-<entry>` sends it.
