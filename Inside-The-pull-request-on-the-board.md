@@ -15,10 +15,20 @@ there is no merger to hand it to: the PR is marked ready and summarised, but
 stays in its column and assigned to its author, because sclaude merges it next.
 Where that merge does not go through, the PR is the author's to finish. The
 line `remind_prod` opens with says who makes the merge by the same setting.
-Where no column will ever carry QA's word — no issue, an issue on no board,
+Where no column will ever carry QA's word — no issue, an issue on no board
+or with no Status on it,
 a board with no `Done` column — there is nothing to hand over: the draft is
 marked ready as soon as the preview is green (`remind_prod`), and the merge
-question says that nobody signed off. With no QA column, or the issue found on no
+question says that nobody signed off. Where `qa` lets sclaude accept
+(`auto`, `auto-own` on the worker's issue, auto mode), `qa_accept_unboarded`
+accepts instead: the criteria ticked and the comment in the issue, the
+acceptance recorded on the preview (`qa_accepted`, once a preview), and
+`merge_offer` takes that record as QA passed (`qa_checked=2`), so `merge` auto
+merges without the question. Both rest on GitHub's answer:
+`issue_status_now` exits 1 when it was silent (asked twice), and then nothing is accepted,
+an earlier acceptance does not count for the merge (`board_silent`), and the
+question says GitHub did not answer; a column it finds on that second look
+is waited on like any board's. With no QA column, or the issue found on no
 board, the terminal promises no column move (`watch_armed_said`); with no QA
 column the history records no move into QA, and
 the process map's replay adds neither QA place for the hand-off.

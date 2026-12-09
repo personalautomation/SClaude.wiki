@@ -120,6 +120,7 @@ alone, and none takes a standard module's name; `tests/paths.py` checks both.
 | `sclaude/lib/github/github.sh` | issues and pull requests through `gh`: the pull request, the issue's link, close and blockers |
 | `sclaude/lib/github/issue_sync.sh` | the issue's summary, kept in step with the feature |
 | `sclaude/lib/github/board.sh` | an issue's place on the project board, its dates, the handoff to QA |
+| `sclaude/lib/github/board_setup.py` | the board checked against the reference one, made or completed, an issue put on it |
 | `sclaude/lib/github/outcome.sh` | a feature's outcome: its labels, its line in `sclaude status`, the epilogues offered |
 | `sclaude/lib/cycle/plan.sh` | step 1's plan from its session's transcript |
 | `sclaude/lib/ship/deploy.sh` | the cycle's epilogue, step by step, and what is said when shipping failed |

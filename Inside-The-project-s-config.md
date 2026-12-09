@@ -53,6 +53,21 @@ written into the library; now they are `board` in `.sclaude/config.json`, the wi
 reads them off the repository's project board and shows them for confirmation,
 and a column that is not named is a move that is not made.
 
+A repository whose linked board lacks the columns — or that has no board —
+is offered one as a feature starts (`board_offer` in `board.sh`, with
+`sclaude/lib/github/board_setup.py`): a board made from
+`sclaude/templates/board.json`, the reference one, and linked to the
+repository; the missing columns added to the linked board, every option there
+kept by its id; or only the `board` section written for columns already
+there. Only in a repository whose config is there and reads, checked
+before anything is made on GitHub; a board the config names that is not
+linked to the repository is left alone. Once a repository: a no is
+`sclaude.boardOffer declined` in its git config, and no answer at all is
+asked again next time. An issue on no board is put on the linked board with the backlog
+column as its feature starts (`board_setup.py adopt`), since sclaude never
+added issues to a board and a new board's auto-add workflow is off until
+switched on by hand.
+
 The script itself holds the environment and `main`'s dispatch; the body — the
 commands included — is spread across `sclaude/lib/<folder>/*.sh` and pulled in
 with `source`. That
