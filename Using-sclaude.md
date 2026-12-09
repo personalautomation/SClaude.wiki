@@ -5,7 +5,7 @@ on, and launches `claude` with the right model, permissions and prompt for it.
 sclaude                 # the menu: features in progress, chosen with arrow keys
                         # (none in progress: the issue list, with config last)
 sclaude new [name]      # start a feature at step 1 (--issue <n>, --create-issue, --no-issue)
-sclaude auto            # auto mode: the open issues one after another (stop, status)
+sclaude auto            # auto mode: the open issues one after another (stop, status, end)
 sclaude <name>          # continue a feature from its current step
 sclaude status          # every feature and its step
 sclaude actions [name]  # everything you can do with one feature, in one list

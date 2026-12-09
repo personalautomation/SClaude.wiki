@@ -323,7 +323,9 @@ gone or still at the merged head (then deleted, for the next push) — so a fix 
 merge is a commit on the same branch, and its pull request, a second one from
 that branch, carries that commit alone. Then `sclaude done` first runs every friction review still owed — one
 held under `[g]`, one cut off, a log no review read — then the retrospective,
-and asks before removing the worktree and branches.
+and asks before removing the worktree and branches. The retrospective is shown
+what reached sclaude since the day its feature started — the fixes an earlier
+retrospective made among them — and does not propose those again.
 
 Every Claude session sclaude starts, its model and permissions, and where the
 issue's summary table shows it. The table lists the sessions in the order they

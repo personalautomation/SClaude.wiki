@@ -31,8 +31,9 @@ issue: Enter starts it at once, `s` stops auto mode, `r` makes the queue again
 and shows it. At any other time, `sclaude auto stop` — from another terminal —
 asks how:
 
-- finish the feature at work, then stop (`sclaude auto stop feature`, or `a`
-  pressed twice in sclaude's tab while a session runs);
+- finish the feature at work, then stop (`sclaude auto stop feature`, `a`
+  pressed twice in sclaude's tab while a session runs, or the `stop auto mode`
+  row of `sclaude`'s menu in another terminal);
 - stop before the feature's next session (`sclaude auto stop step`), as `N`
   does; the feature waits where it is;
 - show the queue again once the feature at work is through
@@ -41,9 +42,19 @@ asks how:
 
 Auto mode also stops by itself when the queue is done, when what is left waits
 on its blockers, or when a feature does not reach its end. Then carry the
-feature on with `sclaude <name>`; `sclaude auto` afterwards offers to carry on
-with the queue where it stopped. `sclaude auto status` shows the queue and the
-feature at work.
+feature on with `sclaude <name>`, or let auto mode do it: while a stopped run has something
+left — a feature at work, issues queued, trees to clean up — `sclaude`'s menu
+shows an `auto mode` row under `new feature`, with what is left beside it, and
+choosing it carries the run on from the feature it left. The cursor starts on
+that row when the run stopped by itself; after a stop you asked for, or one
+waiting on blockers, it stays at the top. `sclaude auto` offers the same,
+after showing the queue. The `end auto mode` row under it, or
+`sclaude auto end`, brings the stopped run to an end instead: a feature it
+left at work goes on to its end first, then every feature it finished is
+offered its clean-up, and the next `sclaude auto` makes a new queue. If that
+feature stops before its end, `sclaude auto end` again ends the run after
+it; `auto mode` or `sclaude auto` carries the whole run on instead.
+`sclaude auto status` shows the queue and the feature at work.
 
 ---
 
