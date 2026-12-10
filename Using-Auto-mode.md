@@ -3,7 +3,10 @@ Choose `auto mode` — the second row of the start picker, offered when there ar
 open issues — or run `sclaude auto`. sclaude reads the open issues and lays them
 out in a queue: an issue blocked by another comes after it, an epic gives way to
 its sub-issues, and an issue a feature in progress already works on is left to
-it. A short session reads the rest and orders them by what builds on what, with
+it. Unless the issues are all yours or all nobody's, sclaude first asks whose it
+takes — assigned to you, assigned to nobody, then each other assignee, several at
+once (`1 2` takes yours and nobody's); an issue blocked by one left out this way
+is left out too. A short session reads the rest and orders them by what builds on what, with
 a reason beside each; it may leave out an issue that is not work to build, such
 as a question, and says so. You see the queue once: Enter takes it, issue
 numbers typed in an order of your own take those alone, `n` cancels.
@@ -22,9 +25,11 @@ answer — a red regression past its fixes, a merge GitHub refuses — waits for
 you, on the phone too.
 
 **The trees stay until auto mode ends.** A finished feature's dev server and
-database are put to sleep, and when auto mode ends it offers one clean-up of
-every feature it finished: each one's retrospective, then its tree, asked as
-`sclaude done` asks. Declined, each waits for `sclaude done <name>`.
+database are put to sleep, and when auto mode ends — the queue done, or the run
+ended with `sclaude auto end` — each feature it finished gets its retrospective
+at once, then the removal of its tree, asked as `sclaude done` asks. Declined,
+the tree waits for `sclaude done <name>`. A stop with issues still queued leaves
+the finished features for that end; `sclaude done <name>` takes one sooner.
 
 **Stopping it.** Between two features a pause of 30 seconds names the next
 issue: Enter starts it at once, `s` stops auto mode, `r` makes the queue again
@@ -50,8 +55,9 @@ that row when the run stopped by itself; after a stop you asked for, or one
 waiting on blockers, it stays at the top. `sclaude auto` offers the same,
 after showing the queue. The `end auto mode` row under it, or
 `sclaude auto end`, brings the stopped run to an end instead: a feature it
-left at work goes on to its end first, then every feature it finished is
-offered its clean-up, and the next `sclaude auto` makes a new queue. If that
+left at work goes on to its end first, then every feature it finished gets
+its retrospective and the removal of its tree is asked, and the next
+`sclaude auto` makes a new queue. If that
 feature stops before its end, `sclaude auto end` again ends the run after
 it; `auto mode` or `sclaude auto` carries the whole run on instead.
 `sclaude auto status` shows the queue and the feature at work.
