@@ -11,6 +11,7 @@ to any project: they live here, symlinked into `~/.local/bin` and
 | [`skills/scontrib`](Tool-skills-scontrib) | a `/scontrib` skill: an outside contributor's pull request checked, finished, reviewed and merged with them as its author |
 | [`skills/sdemo`](Tool-skills-sdemo) | a `/sdemo` skill: a recorded demo of a feature — clicked through as its users, with captions on what to look at, a step to take over from — or `live` in chrome-debug, or plain signed-in links; `/sdemo ac` by its acceptance criteria |
 | [`skills/isleep`](Tool-skills-isleep) | an `/isleep` skill: night mode — Claude carries on alone, decides instead of asking, and reports in the morning |
+| [`vault`](Setup#keeping-a-products-keys-outside-your-user-a-preview) | a preview: a product's hosting and database keys kept by a user of their own — on this machine or a vault host — or in its GitHub Actions, out of reach of anything that runs as you |
 | [`sclaude-proxy`](Tool-bin-sclaude-proxy) | one address per feature: `http://<feature>.localhost:3000` |
 | [`chrome-debug`](Tool-bin-chrome-debug) | the Chrome that Claude drives to check its work |
 | [`wsl-update`](Tool-bin-wsl-update) | the daily update of the tooling in WSL |

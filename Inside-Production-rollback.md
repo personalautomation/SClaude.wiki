@@ -13,7 +13,11 @@ production that works.
 Which deployment to go back to is **recorded before the ship**, not worked out
 after. Afterwards the question is ambiguous and the answer would be a row's
 position in a list; before, it is exactly whatever is serving production at that
-moment. If the record is missing the rollback says so and names
+moment — asked of the production address (`vercel inspect` on the protected
+environment's `siteUrl`, `vercel_prod_current`), not read off the newest
+production deployment, which after a rollback or a promote of an older one is
+not what production serves. Where that cannot be told — no `siteUrl`, no
+answer — nothing is recorded, and an earlier record goes. If the record is missing the rollback says so and names
 `vercel ls --environment production` rather than guessing. It also says what else
 leaves production with us — main takes several merges a day, so a rollback
 routinely carries somebody else's work back out, and that is a thing to be told

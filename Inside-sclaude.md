@@ -8,6 +8,7 @@ way it does.
 
 - [The command hook](Inside-The-command-hook)
 - [The key broker](Inside-The-key-broker)
+- [Keys outside the developer's user (a preview)](Inside-Keys-outside-the-developer-s-user-a-preview)
 - [The project's config](Inside-The-project-s-config)
 - [Staying current, and the code's layout](Inside-Staying-current-and-the-code-s-layout)
 - [The menu and the action list](Inside-The-menu-and-the-action-list)

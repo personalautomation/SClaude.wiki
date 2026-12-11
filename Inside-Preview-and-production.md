@@ -39,7 +39,8 @@ check was passed over, is still asked (a merge after QA accepted the very
 preview still deployed is not passed over, even where the preview runs no
 suite: `qa_accepted_now` in `qa.sh`), and so is "Ship to production, with
 what rides along?" where `prod_riders` finds other features' code between
-production and main; `off` reaches no block, records no
+production and main, and "Ship to production? What rides along cannot be
+told." where what production serves cannot be told; `off` reaches no block, records no
 rollback, and closes the issue with `issue_close_done … shipoff` before the
 epilogue and the clean-up, as after a "no". No answer at all is not a "no":
 nothing is closed or cleaned up, the issue hears of the merge, the feature
@@ -61,6 +62,15 @@ one that asks only on a terminal still asks; with none it is piped, as before,
 and reads the input sclaude was given. A line it leaves without its newline,
 a question, is shown at once. The production
 regression follows, and a red one rolls production back (see "Production rollback").
+Before it, a deploy that worked is checked to be what production serves: after
+a rollback Vercel moves the domain to no new deployment until a promote, and
+the suite would test the old release (`prod_not_live` in `rollback.sh`). The
+CLI's `Aliased` line in the ship's log settles it without a call; without it
+production's host is asked and its commit compared with main's head. Serving
+another, the pass stops before the suite, records nothing as shipped and
+prints the `vercel promote` line; the next run offers the ship again. What
+cannot be told goes on, and a product with `secrets.via` is not checked: its
+vault's `deploy-prod` promotes when the line is missing.
 A ship that fails is looked into at once, time being dear there: production
 keeps the release it had — a deploy switches it whole — but when the
 promote began, the old code may stand on the new migrations, so production's
