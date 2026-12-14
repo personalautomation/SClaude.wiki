@@ -83,3 +83,4 @@ its feature at work finished first, then the clean-up. [How to run and stop it �
 - [Using sclaude](Using-sclaude) — every command, a feature start to finish
 - [How the cycle is kept in line](Gates-and-Rules) — gates, refusals, rollback
 - [The process map](https://sclaude.dev/presentations/bpmn_diagrams.html) — the whole cycle as BPMN, built from the model the tests check against the code
+- [The process step by step](https://sclaude.dev/materials/ai-development-process-bpmn.html) — why each step is there, with a real feature played through it
