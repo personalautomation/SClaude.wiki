@@ -38,7 +38,12 @@ since the session may already write there without a prompt, and under
 alone. A maintainer's workshop is on a branch nobody sees (`workshop/<time>`),
 since what reaches `main` is one squashed commit; anybody else's is the branch
 its pull request comes from, `dev/<name>-<time>` — never named after the
-feature, since the repository is public.
+feature, since the repository is public. Once that pull request is merged or
+closed, the next `core-open` or send (`workshop_renew`) moves the workshop to
+a fresh `dev/<name>-<time>` from `origin/main`, carrying only the commits the
+pull request did not hold (by their change, as `git cherry` compares them), so
+the next pull request shows the new change alone; a merged branch is deleted,
+a closed one kept.
 
 **Who may write there.** `.sclaude/local/instruments.json`, the record beside
 it (`workshop.py`), lists the sessions in `approved`. `write-guard.py
@@ -121,7 +126,8 @@ that checkout stands on) or a branch checked out in another worktree holds
 (`workshop_drop_foreign`), named under "left out" in the list, and stays
 unpublished where it was; a commit of the workshop's own that needs it is
 the question, the workshop as it was, and so is any such commit on the way
-to a pull request, whose branch is not rebuilt. It checks the change for the product's details
+to a pull request, whose branch is not rebuilt — but for one the branch on
+origin or the fork already carries (`workshop_pushed_refs`), public already. It checks the change for the product's details
 (`workshop.py leaks`: the product's repository and folder names, the
 feature's slug and branch, the package's name, `#12`-like numbers and
 pull-request or issue references, and paths of the product's own files, in
@@ -153,7 +159,19 @@ next sclaude start does it otherwise, and a checkout holding commits of its
 own that origin lacks is told to bring them on top (`pull --rebase`). Anybody
 else's goes unsquashed to its branch and its one pull request
 (`instruments_propose` from the workshop; a push that failed is not taken for
-sent, and is the question). When `sclaude done`'s retrospective publishes and
+sent, and is the question, which says why, `PROPOSE_WHY`). A pull request's
+branch that moved on the remote since the last push is fetched first
+(`PROPOSE_REBASE`): the workshop's own commits past main that it lacks, by
+`git cherry`, are picked onto it — one that comes out empty left out — and
+the head that leaves stays the ready one; a clash, uncommitted or untracked
+files in the workshop, commits that could not be listed or a refused reset
+stop it with the branch put back where it was, and the question. For a
+clash `PROPOSE_WHY` says there which commits go on top of which ref and
+that a plain rebase would carry main's newer commits in, so a reopened
+session is told it; for files in the way, which it names, to move them out of
+the workshop's folder or delete them, undo the edits, and send again — not
+a commit, which no review read, nor a stash, which lands on the live
+checkout's shared list. When `sclaude done`'s retrospective publishes and
 moves sclaude's code, the clean-up goes on in a fresh run, which sclaude
 starts itself (`done_fresh`), and does not ask about the retrospective again.
 A feature on `done` whose pass through production got to the clean-up for

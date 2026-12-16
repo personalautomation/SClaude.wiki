@@ -17,6 +17,9 @@ gate: the fixing session a red run gets, told which command failed
 migrations and the deploy again on its fix, the same two attempts and the
 question after them. A tree already deployed and green is not deployed again; `sclaude
 preview <name>` and the menu's "Deploy a preview" still do it on purpose.
+Such a skipped preview still records the demo for QA again (`demo_refresh`)
+when the last try failed or the code moved past it; a demo that is current
+costs one `demo.py stale`.
 
 The preview is deployed **from the main repository with a path to the
 worktree**, the equivalent of:
