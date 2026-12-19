@@ -30,6 +30,7 @@ sclaude epilogue [name] # write the status into the issue when the epilogue brok
 sclaude friction <name> # review what got in a step's way and fix sclaude (offered after each step)
 sclaude deferred        # the monthly review of the friction put off (offered by itself)
 sclaude review-report <name>  # the review's rounds, findings fixed or declined, and cost
+sclaude audit <name>    # whether a feature's audit trail is intact, against its issue, and its entries
 sclaude review-stats    # what review sessions cost in context, to tune when a round gets a fresh session
 sclaude propose         # send your commits to sclaude as a pull request
 sclaude workshop        # a session that changes sclaude with you, in a worktree of its own
@@ -49,7 +50,8 @@ topic is: `<slug> · <repo>`.
 get every action for a feature in one list instead of remembering commands.
 
 Before the menu, sclaude lists the branches in progress and offers to delete
-the ones with nothing left to hold — their pull request merged. A worktree you
+the ones with nothing left to hold — their pull request merged, or their
+content already on main under another branch's name. A worktree you
 opened yourself, beside sclaude's, is among them once main holds its merged
 pull request and nothing in it is uncommitted; deleting it takes its ignored
 files (build caches, a copied `.env`) with it. One answer covers the whole

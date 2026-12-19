@@ -48,6 +48,15 @@ otherwise beside the issue's text, and writes the plan's wording there at the
 person's yes, its box emptied (`reword_acceptance`, `acceptance.py --reword`).
 Asked, not written: a criterion the person reworded in GitHub differs from the
 plan too, and there the issue is right; a no is kept for that same difference.
+`acceptanceReword: write` writes the plan's wording without the question, one
+line naming the criteria, as each step 4 session ends, right under its "Plan
+changed" — asked only at the close, the question waited behind the close's
+regression with nobody at the screen — and once more as the review closes; a
+criterion reworded in GitHub alone is then overwritten, an earlier no too. The
+question of `ask` stays at the close, after its regression, a wait accepted:
+asked at a session's end, it would hold the review rounds that go on by
+themselves. Only a session that ended on its done marker writes there; one
+the person stopped may leave its plan half written.
 
 Each criterion is identified `AC1`, `AC2`, and the identifier is what the rest
 of the cycle points at:
