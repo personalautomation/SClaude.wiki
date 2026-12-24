@@ -187,7 +187,7 @@ round that marked any, else unmarked); the label's ✓ or ring counts its
 branch's ends resolved. A finding outside the diff, which GitHub takes no
 thread for, is a comment of its own in one shape (`COMMENT_FINDING` in
 `pr_context.py`), and every reader of threads gets it as one, with `conv`
-(`comment_findings`): open until a later comment with its link begins
+(`comment_findings`): open until a later comment that ends on its link begins
 `Resolved automatically:` or `Left as it is`, written by the workflow or a
 person who belongs to the repository, since anybody may comment on a public
 pull request. The workflow reads the same (`COMMENT_FINDINGS`), so its check
